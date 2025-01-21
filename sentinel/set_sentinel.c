@@ -22,7 +22,7 @@ size_t find(int const s[], int c)
 
 void shift_right(int s[], size_t begin)
 {
-    size_t i = 0;
+    size_t i = begin;
     while (s[i] != SET__BOUND)
     {
         ++i;
@@ -57,14 +57,8 @@ int set__is_empty(const struct set* se)
 
 int set__find(const struct set *se, int c)
 {
-    size_t i = 0;
-    while(se->s[i]!=SET__BOUND)
-    {
-        if (se->s[i]==c)
-            return 1;
-        ++i;
-    }
-    return 0;
+    size_t i = find(se->s, c);
+    return se->c[i] == c;
 }
 
 size_t set__size(const struct set *se)
