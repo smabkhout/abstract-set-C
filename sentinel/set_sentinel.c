@@ -58,7 +58,7 @@ int set__is_empty(const struct set* se)
 int set__find(const struct set *se, int c)
 {
     size_t i = find(se->s, c);
-    return se->c[i] == c;
+    return se->s[i] == c;
 }
 
 size_t set__size(const struct set *se)
