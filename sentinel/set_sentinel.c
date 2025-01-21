@@ -42,3 +42,62 @@ void shift_left(int s[], size_t begin)
         ++begin;
     }
 }
+
+struct set set__empty(void)
+{
+    struct set ensemble = {{SET__BOUND}};
+    return ensemble;
+}
+
+int set__is_empty(const struct set* se)
+{
+    return se->s[0] == SET__BOUND;
+}
+
+int set__find(const struct set *se, int c)
+{
+    size_t i = 0;
+    while(se->s[i]!=SET__BOUND)
+    {
+        if (se->s[i]==c)
+            return 1;
+        ++i;
+    }
+    return 0;
+}
+
+size_t set__size(const struct set *se)
+{
+    size_t i = 0;
+    while(se->s[i] != SET__BOUND)
+    {
+        ++i;
+    }
+    return i;
+}
+
+int set__add(struct set *se, int c)
+{
+    if (c<0)
+        return -1;
+    if (set__size(se) >= SET__SIZE-1)
+        return -1;
+    size_t indice = find(se->s, c);
+    if (se->s[indice] == c)
+        return -1;
+    shift_right(se->s, indice);
+    se->s[indice] = c;
+    return 0;
+}
+
+int set__remove(struct set *se, int c)
+{
+    size_t indice = find(se->s, c);
+    if (se->s[indice] == c)
+    {
+        shift_left(se->s, indice+1);
+        return 0;
+    }
+    else
+        return -1;
+}
