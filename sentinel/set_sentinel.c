@@ -92,6 +92,8 @@ int set__add(struct set *se, int c)
 
 int set__remove(struct set *se, int c)
 {
+    if (c<0)
+        return -1;
     size_t indice = find(se->s, c);
     if (se->s[indice] == c)
     {
