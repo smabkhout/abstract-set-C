@@ -2,6 +2,7 @@
 #define __SET_H__
 
 #include <stddef.h>
+#include <stdio.h>
 
 struct set;
 
