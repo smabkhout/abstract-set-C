@@ -126,6 +126,7 @@ void test_set__add()
 void test_set__remove()
 {
   struct set st = {{1,4,7,15, SET__BOUND, 7,8,10,12}};
+  set__print(&st);
   assert(set__remove(&st, 4)==0);
   assert(st.s[1]==7);
   assert(set__remove(&st, 15)==0);

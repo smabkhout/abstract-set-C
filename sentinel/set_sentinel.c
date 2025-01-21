@@ -103,3 +103,14 @@ int set__remove(struct set *se, int c)
     else
         return -1;
 }
+
+void set__print(const struct set* se)
+{
+    int i = 0;
+    printf("{%d", se->s[i++]);
+    while(se->s[i] != SET__BOUND)
+    {
+        printf(", %d", se->s[i++]);
+    }
+    printf("}\n");
+}
