@@ -43,9 +43,10 @@ void shift_left(int s[], size_t begin)
     }
 }
 
-struct set set__empty(void)
+struct set set__empty()
 {
     struct set ensemble = {{SET__BOUND}};
+    ensemble.s[SET__SIZE-1] = SET__CAMARY;
     return ensemble;
 }
 
@@ -80,7 +81,7 @@ int set__add(struct set *se, int c)
 {
     if (c<0)
         return -1;
-    if (set__size(se) >= SET__SIZE-1)
+    if (se->s[SET__SIZE-1]!=SET__CAMARY)
         return -1;
     size_t indice = find(se->s, c);
     if (se->s[indice] == c)
@@ -98,6 +99,7 @@ int set__remove(struct set *se, int c)
     if (se->s[indice] == c)
     {
         shift_left(se->s, indice+1);
+        se->s[SET__SIZE-1] = SET__CAMARY;
         return 0;
     }
     else
