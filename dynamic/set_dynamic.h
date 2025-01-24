@@ -24,4 +24,4 @@ void shift_right(int s[], size_t begin, size_t end);
 void shift_left(int s[], size_t begin, size_t end);
 
 
-#endif
+#endif //__SET_DYNAMIC_H__

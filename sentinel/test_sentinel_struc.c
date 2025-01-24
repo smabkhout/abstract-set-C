@@ -5,7 +5,7 @@
 
 static void test_set__remove_with_shift (void) {
   printf("%s", __func__);
-  /*
+  
   struct set st = {{1,2,3,4, SET__BOUND}};
 
   set__remove(&st, 3);
@@ -27,7 +27,7 @@ static void test_set__remove_with_shift (void) {
   assert(st.s[0] == SET__BOUND);
 
   printf("\tOK\n");
-  */
+  
   
   printf("\tnot yet\n");
 }
