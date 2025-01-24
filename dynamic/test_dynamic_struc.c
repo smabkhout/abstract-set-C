@@ -111,9 +111,9 @@ void test_set__add()
   assert(st.capacity == 16);
   assert(st.size == 9);
   struct set vide = set__empty();
-  assert(set__add(&vide, 7)==0);/*
+  assert(set__add(&vide, 7)==0);
   assert(vide.s[0]==7);
-  free(vide.s);*/
+  free(vide.s);
   free(s);
   puts("test_set__add PASSED");
 }

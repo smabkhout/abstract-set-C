@@ -51,8 +51,6 @@ int set__add(struct set *se, int c)
     if (c<0)
         return -1;
     int indice = find(se->s, se->size, c);
-    if (se->s[indice] == c)
-        return -1;
     if (se->size == 0)
     {
         se->s = malloc(sizeof(int));
@@ -62,6 +60,8 @@ int set__add(struct set *se, int c)
         ++se->size;
         return 0;
     }
+    if (se->s[indice] == c)
+        return -1;
     if (se->size >= se->capacity)
     {
         se->capacity *= 2;
