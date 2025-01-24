@@ -90,6 +90,34 @@ void test_set__find()
   puts("test_set__find PASSED");
 }
 
+void test_set__add()
+{
+  int* s = malloc(8*sizeof(int));
+  s[0] = 1;
+  s[1] = 2;
+  s[2] = 8;
+  s[3] = 13;
+  s[4] = 20;
+  s[5] = 35;
+  s[6] = 60;
+  struct set st = {s, .capacity=8, .size=7};
+  assert(set__add(&st, 7)==0);
+  assert(st.s[2]==7);
+  assert(set__add(&st, 7)!=0);
+  assert(st.s[2]==7);
+  assert(set__add(&st, 35)!=0);
+  assert(set__add(&st, 25)==0);
+  assert(st.s[6]==25);
+  assert(st.capacity == 16);
+  assert(st.size == 9);
+  struct set vide = set__empty();
+  assert(set__add(&vide, 7)==0);/*
+  assert(vide.s[0]==7);
+  free(vide.s);*/
+  free(s);
+  puts("test_set__add PASSED");
+}
+
 int main () {
   printf("%s\n", __FILE__);
   puts("DYNAMIC :");
@@ -99,11 +127,9 @@ int main () {
   test_set__empty();
   test_set__is_empty();
   //test_set__size();
-  //test_set__add();
   //test_set__remove();
   test_set__find();
+  test_set__add();
   //test_set__free();
-
-
   return 0;
 }

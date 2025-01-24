@@ -31,7 +31,7 @@ void shift_left(int s[], size_t begin, size_t end)
 
 struct set set__empty()
 {
-    struct set s = {NULL, 0, 0};
+    struct set s = {.s=NULL, .capacity=0, .size=0};
     return s;
 }
 
@@ -44,4 +44,31 @@ int set__find(const struct set *se, int c)
 {
     size_t i = find(se->s, se->size, c);
     return se->s[i] == c;
+}
+
+int set__add(struct set *se, int c)
+{
+    if (c<0)
+        return -1;
+    int indice = find(se->s, se->size, c);
+    if (se->s[indice] == c)
+        return -1;
+    if (se->size == 0)
+    {
+        se->s = malloc(sizeof(int));
+        se->s[0] = c;
+        se->capacity = 1;
+        se->size = 1;
+        ++se->size;
+        return 0;
+    }
+    if (se->size >= se->capacity)
+    {
+        se->capacity *= 2;
+        se->s = realloc(se->s, se->capacity*sizeof(int));
+    }
+    shift_right(se->s, indice, se->size);
+    se->s[indice] = c;
+    ++se->size;
+    return 0;
 }
