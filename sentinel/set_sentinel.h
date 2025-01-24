@@ -7,8 +7,8 @@
 #define SET__SIZE 10
 #endif
 
-#ifndef SET__CAMARY
-#define SET__CAMARY -2
+#ifndef SET__CANARY
+#define SET__CANARY -2
 #endif
 
 #define SET__BOUND (-1)  // sentinel

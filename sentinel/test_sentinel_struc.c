@@ -103,7 +103,7 @@ void test_set__find()
 
 void test_set__size()
 {
-  struct set st = {{1,2,3,4, SET__BOUND, 7,8,10,12,SET__CAMARY}};
+  struct set st = {{1,2,3,4, SET__BOUND, 7,8,10,12,SET__CANARY}};
   assert(set__size(&st)==4);
   struct set se = {{1, SET__BOUND,12}};
   assert(set__size(&se)==1);
@@ -114,7 +114,7 @@ void test_set__size()
 
 void test_set__add()
 {
-  struct set st = {{1,4,7,15, SET__BOUND, 7,8,10,12,SET__CAMARY}};
+  struct set st = {{1,4,7,15, SET__BOUND, 7,8,10,12,SET__CANARY}};
   assert(set__add(&st, 4)<0);
   assert(set__add(&st, 15)<0);
   assert(set__add(&st, 8)==0);
