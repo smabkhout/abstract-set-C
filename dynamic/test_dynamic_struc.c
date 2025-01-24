@@ -86,6 +86,7 @@ void test_set__find()
   assert(!set__find(&st, 10));
   assert(!set__find(&st, 7));
   assert(set__find(&st, 60));
+  free(s);
   puts("test_set__find PASSED");
 }
 
