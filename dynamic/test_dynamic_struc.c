@@ -114,7 +114,7 @@ void test_set__add()
   assert(set__add(&vide, 7)==0);
   assert(vide.s[0]==7);
   free(vide.s);
-  free(s);
+  free(st.s);
   puts("test_set__add PASSED");
 }
 
