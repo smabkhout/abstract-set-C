@@ -28,3 +28,20 @@ void shift_left(int s[], size_t begin, size_t end)
         s[i-1]=s[i];
     }
 }
+
+struct set set__empty()
+{
+    struct set s = {NULL, 0, 0};
+    return s;
+}
+
+int set__is_empty(const struct set* se)
+{
+    return se->size == 0;
+}
+
+int set__find(const struct set *se, int c)
+{
+    size_t i = find(se->s, se->size, c);
+    return se->s[i] == c;
+}

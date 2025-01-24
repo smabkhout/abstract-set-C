@@ -43,12 +43,66 @@ void test_shift_left()
   puts("test_shift_left PASSED");
 }
 
+void test_set__empty()
+{
+  struct set ensemble = set__empty();
+  assert(ensemble.s == NULL);
+  assert(ensemble.capacity == 0);
+  assert(ensemble.size == 0);
+  puts("test_set__empty PASSED");
+}
+
+void test_set__is_empty()
+{
+  struct set ensemble = set__empty();
+  assert(set__is_empty(&ensemble));
+  int* s = malloc(8*sizeof(int));
+  s[0] = 1;
+  s[1] = 2;
+  s[2] = 8;
+  s[3] = 13;
+  s[4] = 20;
+  s[5] = 35;
+  s[6] = 60;
+  struct set st = {s, 7, 8};
+  assert(!set__is_empty(&st));
+  free(s);
+  puts("test_set__is_empty PASSED");
+}
+
+void test_set__find()
+{
+  int* s = malloc(8*sizeof(int));
+  s[0] = 1;
+  s[1] = 2;
+  s[2] = 8;
+  s[3] = 13;
+  s[4] = 20;
+  s[5] = 35;
+  s[6] = 60;
+  struct set st = {s, 7, 8};
+  assert(set__find(&st, 2));
+  assert(set__find(&st, 8));
+  assert(!set__find(&st, 10));
+  assert(!set__find(&st, 7));
+  assert(set__find(&st, 60));
+  puts("test_set__find PASSED");
+}
+
 int main () {
   printf("%s\n", __FILE__);
   puts("DYNAMIC :");
   test_find();
   test_shift_right();
   test_shift_left();
+  test_set__empty();
+  test_set__is_empty();
+  //test_set__size();
+  //test_set__add();
+  //test_set__remove();
+  test_set__find();
+  //test_set__free();
+
 
   return 0;
 }

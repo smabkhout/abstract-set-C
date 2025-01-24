@@ -2,6 +2,7 @@
 #define __SET_DYNAMIC_H__
 
 #include <stddef.h>
+#include <stdlib.h>
 
 struct set {
   int * s;
@@ -22,6 +23,8 @@ void shift_right(int s[], size_t begin, size_t end);
 // moves elements in s[begin..end[ tp [begin-1..end-1[
 // assuming all indices are valid, s[end-1] is left unchanged
 void shift_left(int s[], size_t begin, size_t end);
+
+
 
 
 #endif //__SET_DYNAMIC_H__
