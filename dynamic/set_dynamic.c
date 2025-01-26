@@ -58,6 +58,8 @@ int set__add(struct set *se, int c)
         return 0;
     }
     size_t indice = find(se->s, se->size, c);
+    if (se->s[indice] == c)
+        return -1;
     if (se->size >= se->capacity)
     {
         se->capacity *= 2;
@@ -67,8 +69,6 @@ int set__add(struct set *se, int c)
             se->s[i] = 0;
         }
     }
-    if (se->s[indice] == c)
-        return -1;
     shift_right(se->s, indice, se->size);
     se->s[indice] = c;
     ++se->size;
