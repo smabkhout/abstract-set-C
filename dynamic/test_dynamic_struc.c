@@ -161,6 +161,7 @@ void test_set__size()
   assert(set__size(&st)==7);
   struct set ensemble = set__empty();
   assert(set__size(&ensemble)==0);
+  free(st.s);
   puts("test_set__size PASSED");
 }
 
