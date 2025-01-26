@@ -76,13 +76,13 @@ int set__remove(struct set *se, int c)
 {
     if (c < 0)
         return -1;
-    size_t indice = find(se->s, se->size, c);
     if (se->size == 0)
         return -1;
+    size_t indice = find(se->s, se->size, c);
     if (se->s[indice] == c)
     {
         shift_left(se->s, indice + 1, se->size);
-        --se->size;
+        se->size -= 1;
         if (se->size <= se->capacity / 2)
             se->capacity = se->capacity / 2;
         return 0;
