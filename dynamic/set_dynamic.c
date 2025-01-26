@@ -1,12 +1,11 @@
 #include "set_dynamic.h"
 
-
 size_t find(int const s[], size_t size, int c)
 {
     size_t i = 0;
-    if (c<0)
+    if (c < 0)
         return size;
-    while ((i<size) && (s[i]<c))
+    while ((i < size) && (s[i] < c))
     {
         ++i;
     }
@@ -15,27 +14,27 @@ size_t find(int const s[], size_t size, int c)
 
 void shift_right(int s[], size_t begin, size_t end)
 {
-    for (size_t i = end; i>begin; --i)
+    for (size_t i = end; i > begin; --i)
     {
-        s[i]=s[i-1];
+        s[i] = s[i - 1];
     }
 }
 
 void shift_left(int s[], size_t begin, size_t end)
 {
-    for (size_t i = begin; i<end; ++i)
+    for (size_t i = begin; i < end; ++i)
     {
-        s[i-1]=s[i];
+        s[i - 1] = s[i];
     }
 }
 
 struct set set__empty()
 {
-    struct set s = {.s=NULL, .capacity=0, .size=0};
+    struct set s = {.s = NULL, .capacity = 0, .size = 0};
     return s;
 }
 
-int set__is_empty(const struct set* se)
+int set__is_empty(const struct set *se)
 {
     return se->size == 0;
 }
@@ -48,7 +47,7 @@ int set__find(const struct set *se, int c)
 
 int set__add(struct set *se, int c)
 {
-    if (c<0)
+    if (c < 0)
         return -1;
     int indice = find(se->s, se->size, c);
     if (se->size == 0)
@@ -65,10 +64,40 @@ int set__add(struct set *se, int c)
     if (se->size >= se->capacity)
     {
         se->capacity *= 2;
-        se->s = realloc(se->s, se->capacity*sizeof(int));
+        se->s = realloc(se->s, se->capacity * sizeof(int));
     }
     shift_right(se->s, indice, se->size);
     se->s[indice] = c;
     ++se->size;
     return 0;
+}
+
+int set__remove(struct set *se, int c)
+{
+    if (c < 0)
+        return -1;
+    size_t indice = find(se->s, se->size, c);
+    if (se->size == 0)
+        return -1;
+    if (se->s[indice] == c)
+    {
+        shift_left(se->s, indice + 1, se->size);
+        --se->size;
+        if (se->size <= se->capacity / 2)
+            se->capacity = se->capacity / 2;
+        return 0;
+    }
+    else
+        return -1;
+}
+
+void set__print(const struct set *se)
+{
+    int i = 0;
+    printf("{%d", se->s[i]);
+    for (int i = 1; i < se->size; ++i)
+    {
+        printf(", %d", se->s[i]);
+    }
+    printf("}\n");
 }
