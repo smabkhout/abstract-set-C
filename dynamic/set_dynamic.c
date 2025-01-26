@@ -91,11 +91,25 @@ int set__remove(struct set *se, int c)
         return -1;
 }
 
+size_t set__size(const struct set *se)
+{
+    return se->size;
+}
+
+void set__free(struct set* se)
+{
+    if (se->size != 0)
+    {
+        free(se->s);
+        se->s = NULL;
+    }
+}
+
 void set__print(const struct set *se)
 {
-    int i = 0;
+    size_t i = 0;
     printf("{%d", se->s[i]);
-    for (int i = 1; i < se->size; ++i)
+    for (size_t i = 1; i < se->size; ++i)
     {
         printf(", %d", se->s[i]);
     }

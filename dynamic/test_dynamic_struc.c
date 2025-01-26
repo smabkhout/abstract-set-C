@@ -147,6 +147,42 @@ void test_set__remove()
   puts("test_set__remove PASSED");
 }
 
+void test_set__size()
+{
+  int* s = malloc(8*sizeof(int));
+  s[0] = 1;
+  s[1] = 2;
+  s[2] = 8;
+  s[3] = 13;
+  s[4] = 20;
+  s[5] = 35;
+  s[6] = 60;
+  struct set st = {s, .capacity=8, .size=7};
+  assert(set__size(&st)==7);
+  struct set ensemble = set__empty();
+  assert(set__size(&ensemble)==0);
+  puts("test_set__size PASSED");
+}
+
+void test_set__free()
+{
+  int* s = malloc(8*sizeof(int));
+  s[0] = 1;
+  s[1] = 2;
+  s[2] = 8;
+  s[3] = 13;
+  s[4] = 20;
+  s[5] = 35;
+  s[6] = 60;
+  struct set st = {s, .capacity=8, .size=7};
+  set__free(&st);
+  assert(st.s == NULL);
+  struct set ensemble = set__empty();
+  set__free(&ensemble);
+  assert(ensemble.s == NULL);
+  puts("test_set__free PASSED");
+}
+
 int main () {
   printf("%s\n", __FILE__);
   puts("DYNAMIC :");
@@ -155,10 +191,10 @@ int main () {
   test_shift_left();
   test_set__empty();
   test_set__is_empty();
-  //test_set__size();
   test_set__find();
   test_set__add();
   test_set__remove();
-  //test_set__free();
+  test_set__size();
+  test_set__free();
   return 0;
 }
