@@ -63,7 +63,7 @@ int set__add(struct set *se, int c)
         if (se->s[indice] == c)
             return -1;
     }
-    if ((indice == se->size) || (se->size >= se->capacity))
+    if (se->size >= se->capacity)
     {
         se->capacity *= 2;
         se->s = realloc(se->s, se->capacity * sizeof(int));
