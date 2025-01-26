@@ -88,6 +88,8 @@ int set__remove(struct set *se, int c)
         se->size -= 1;
         if (se->size <= se->capacity / 2)
             se->capacity = se->capacity / 2;
+        if (se->size == 0)
+            free(se->s);
         return 0;
     }
     else
