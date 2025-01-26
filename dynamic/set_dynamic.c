@@ -49,7 +49,6 @@ int set__add(struct set *se, int c)
 {
     if (c < 0)
         return -1;
-    int indice = find(se->s, se->size, c);
     if (se->size == 0)
     {
         se->s = malloc(sizeof(int));
@@ -58,13 +57,14 @@ int set__add(struct set *se, int c)
         se->size = 1;
         return 0;
     }
-    if (se->s[indice] == c)
-        return -1;
+    size_t indice = find(se->s, se->size, c);
     if (se->size >= se->capacity)
     {
         se->capacity *= 2;
         se->s = realloc(se->s, se->capacity * sizeof(int));
     }
+    if (se->s[indice] == c)
+        return -1;
     shift_right(se->s, indice, se->size);
     se->s[indice] = c;
     ++se->size;
