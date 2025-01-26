@@ -56,7 +56,6 @@ int set__add(struct set *se, int c)
         se->s[0] = c;
         se->capacity = 1;
         se->size = 1;
-        ++se->size;
         return 0;
     }
     if (se->s[indice] == c)
