@@ -62,7 +62,7 @@ int set__add(struct set *se, int c)
     {
         se->capacity *= 2;
         se->s = realloc(se->s, se->capacity * sizeof(int));
-        for (size_t i = se->size, i< se->capacity, ++i)
+        for (size_t i = se->size; i < se->capacity; ++i)
         {
             se->s[i] = 0;
         }
@@ -99,7 +99,7 @@ size_t set__size(const struct set *se)
     return se->size;
 }
 
-void set__free(struct set* se)
+void set__free(struct set *se)
 {
     if (se->size != 0)
     {
