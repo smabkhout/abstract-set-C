@@ -2,14 +2,26 @@
 
 size_t find(int const s[], size_t size, int c)
 {
-    size_t i = 0;
     if (c < 0)
         return size;
-    while ((i < size) && (s[i] < c))
+    size_t begin = 0;
+    size_t end = size-1;
+    size_t middle = size/2;
+    while(begin<end)
     {
-        ++i;
+        if (c==s[middle])
+            return middle;
+        if (c<s[middle])
+        {
+            end = middle;
+        }
+        else
+        {
+            begin = middle;
+        }
+        middle = (begin + end)/2;
     }
-    return i;
+    return size;
 }
 
 void shift_right(int s[], size_t begin, size_t end)
