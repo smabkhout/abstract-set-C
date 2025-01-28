@@ -47,6 +47,7 @@ struct lelement *lnk__remove_head(struct link *l)
 
 int lnk__add_after(struct link *l, struct lelement *after, struct lelement * add)
 {
+    (void) l;
     add->next = after->next;
     after->next = add;
     return 0;
@@ -54,6 +55,7 @@ int lnk__add_after(struct link *l, struct lelement *after, struct lelement * add
 
 struct lelement *lnk__remove_after(struct link *l, struct lelement *after)
 {
+    (void) l;
     struct lelement* removed = after->next;
     after->next = removed->next;
     removed->next = NULL;
