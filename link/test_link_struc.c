@@ -15,7 +15,7 @@ void test_llm__is_end_mark()
 void test_llm__next()
 {
     const struct lelement element1 = {.data=10, .next=LLM_SENTINEL_PTR};
-    const struct lelement element2 = {.data=5, .next=&element1};
+    const struct lelement element2 = {.data=5, .next=(struct element*) &element1};
     assert(llm__next(&element1)==LLM_SENTINEL_PTR);
     assert(llm__next(&element2)==&element1);
     puts("test_llm__next PASSED");
