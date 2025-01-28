@@ -101,6 +101,7 @@ void test_set__add()
   s[5] = 35;
   s[6] = 60;
   struct set st = {s, .capacity=8, .size=7};
+  set__print(&st);
   assert(set__add(&st, 7)==0);
   assert(st.s[2]==7);
   assert(set__add(&st, 7)!=0);

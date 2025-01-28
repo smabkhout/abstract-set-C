@@ -13,7 +13,7 @@ size_t find(int const s[], size_t size, int c)
             return middle;
         if (c<s[middle])
         {
-            end = middle-1;
+            end = middle;
         }
         else
         {
