@@ -20,11 +20,7 @@ size_t find(int const s[], size_t size, int c)
             begin = middle+1;
         }
         middle = (begin + end)/2;
-    }/*
-    if (middle==size-1)
-    {
-        return size;        
-    }*/
+    }
     return middle;
 }
 
@@ -105,13 +101,13 @@ int set__remove(struct set *se, int c)
     {
         shift_left(se->s, indice + 1, se->size);
         se->size -= 1;
+        if (se->size == 0)
+            free(se->s);
         if (se->size <= se->capacity / 2)
         {
             se->capacity = se->capacity / 2;
             se->s = realloc(se->s, se->capacity * sizeof(int));
         }
-        if (se->size == 0)
-            free(se->s);
         return 0;
     }
     else
