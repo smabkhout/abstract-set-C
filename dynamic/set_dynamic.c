@@ -58,6 +58,8 @@ int set__is_empty(const struct set *se)
 int set__find(const struct set *se, int c)
 {
     size_t i = find(se->s, se->size, c);
+    if (i == se->size)
+        return 0;
     return se->s[i] == c;
 }
 
