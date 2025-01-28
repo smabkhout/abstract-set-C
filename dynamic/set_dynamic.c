@@ -97,12 +97,17 @@ int set__remove(struct set *se, int c)
     if (se->size == 0)
         return -1;
     size_t indice = find(se->s, se->size, c);
+    if (indice == se->size)
+        return -1;
     if (se->s[indice] == c)
     {
         shift_left(se->s, indice + 1, se->size);
         se->size -= 1;
         if (se->size <= se->capacity / 2)
+        {
             se->capacity = se->capacity / 2;
+            se->s = realloc(se->s, se->capacity * sizeof(int));
+        }
         if (se->size == 0)
             free(se->s);
         return 0;
