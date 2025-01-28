@@ -5,6 +5,7 @@
 
 void test_find()
 {
+  printf("%s...", __func__);
   int s[] = {1,2,8,13,20,35,60};
   assert(find(s, 7, 8) == 2);
   assert(find(s, 7, 13) == 3);
@@ -12,11 +13,12 @@ void test_find()
   assert(find(s, 7, 0) == 0);
   assert(find(s, 7, 70) == 7);
   assert(find(s, 7, -1) == 7);
-  puts("test_find PASSED");
+  puts("PASSED");
 }
 
 void test_shift_right()
 {
+  printf("%s...", __func__);
   int s[] = {1,2,8,13,20,35,60};
   shift_right(s, 2, 5);
   assert(s[0]==1);
@@ -26,11 +28,12 @@ void test_shift_right()
   assert(s[4]==13);
   assert(s[5]==20);
   assert(s[6]==60);
-  puts("test_shift_right PASSED");
+  puts("PASSED");
 }
 
 void test_shift_left()
 {
+  printf("%s...", __func__);
   int s[] = {1,2,8,13,20,35,60};
   shift_left(s, 2, 5);
   assert(s[0]==1);
@@ -40,20 +43,22 @@ void test_shift_left()
   assert(s[4]==20);
   assert(s[5]==35);
   assert(s[6]==60);
-  puts("test_shift_left PASSED");
+  puts("PASSED");
 }
 
 void test_set__empty()
 {
+  printf("%s...", __func__);
   struct set ensemble = set__empty();
   assert(ensemble.s == NULL);
   assert(ensemble.capacity == 0);
   assert(ensemble.size == 0);
-  puts("test_set__empty PASSED");
+  puts("PASSED");
 }
 
 void test_set__is_empty()
 {
+  printf("%s...", __func__);
   struct set ensemble = set__empty();
   assert(set__is_empty(&ensemble));
   int* s = malloc(8*sizeof(int));
@@ -67,11 +72,12 @@ void test_set__is_empty()
   struct set st = {s, 7, 8};
   assert(!set__is_empty(&st));
   free(s);
-  puts("test_set__is_empty PASSED");
+  puts("PASSED");
 }
 
 void test_set__find()
 {
+  printf("%s...", __func__);
   int* s = malloc(8*sizeof(int));
   s[0] = 1;
   s[1] = 2;
@@ -87,11 +93,12 @@ void test_set__find()
   assert(!set__find(&st, 7));
   assert(set__find(&st, 60));
   free(s);
-  puts("test_set__find PASSED");
+  puts("PASSED");
 }
 
 void test_set__add()
 {
+  printf("%s...", __func__);
   int* s = malloc(8*sizeof(int));
   s[0] = 1;
   s[1] = 2;
@@ -101,7 +108,6 @@ void test_set__add()
   s[5] = 35;
   s[6] = 60;
   struct set st = {s, .capacity=8, .size=7};
-  set__print(&st);
   assert(set__add(&st, 7)==0);
   assert(st.s[2]==7);
   assert(set__add(&st, 7)!=0);
@@ -116,11 +122,12 @@ void test_set__add()
   assert(vide.s[0]==7);
   free(vide.s);
   free(st.s);
-  puts("test_set__add PASSED");
+  puts("PASSED");
 }
 
 void test_set__remove()
 {
+  printf("%s...", __func__);
   int* s = malloc(8*sizeof(int));
   s[0] = 1;
   s[1] = 2;
@@ -145,11 +152,12 @@ void test_set__remove()
   assert(set__remove(&vide, 7)<0);
   free(st.s);
 
-  puts("test_set__remove PASSED");
+  puts("PASSED");
 }
 
 void test_set__size()
 {
+  printf("%s...", __func__);
   int* s = malloc(8*sizeof(int));
   s[0] = 1;
   s[1] = 2;
@@ -163,11 +171,12 @@ void test_set__size()
   struct set ensemble = set__empty();
   assert(set__size(&ensemble)==0);
   free(st.s);
-  puts("test_set__size PASSED");
+  puts("PASSED");
 }
 
 void test_set__free()
 {
+  printf("%s...", __func__);
   int* s = malloc(8*sizeof(int));
   s[0] = 1;
   s[1] = 2;
@@ -182,7 +191,7 @@ void test_set__free()
   struct set ensemble = set__empty();
   set__free(&ensemble);
   assert(ensemble.s == NULL);
-  puts("test_set__free PASSED");
+  puts("PASSED");
 }
 
 int main () {
