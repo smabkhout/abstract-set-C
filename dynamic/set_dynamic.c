@@ -5,7 +5,7 @@ size_t find(int const s[], size_t size, int c)
     if (c < 0)
         return size;
     size_t begin = 0;
-    size_t end = size-1;
+    size_t end = size;
     size_t middle = size/2;
     while(begin<end)
     {
@@ -20,11 +20,11 @@ size_t find(int const s[], size_t size, int c)
             begin = middle+1;
         }
         middle = (begin + end)/2;
-    }
+    }/*
     if (middle==size-1)
     {
         return size;        
-    }
+    }*/
     return middle;
 }
 
