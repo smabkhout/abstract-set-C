@@ -102,7 +102,10 @@ int set__remove(struct set *se, int c)
         shift_left(se->s, indice + 1, se->size);
         se->size -= 1;
         if (se->size == 0)
+        {
             free(se->s);
+            return 0;
+        }
         if (se->size <= se->capacity / 2)
         {
             se->capacity = se->capacity / 2;
