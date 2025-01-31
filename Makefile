@@ -2,11 +2,12 @@ SET_DIR = set
 SEN_DIR = sentinel
 DYN_DIR = dynamic
 LNK_DIR=link
+SET_LINK = set_link
 
 BIN = sentinel_struc dynamic_struc link_struc
 
 CC ?= cc
-CPPFLAGS = -I ${SET_DIR} -I ${SEN_DIR} -I ${DYN_DIR} -I ${LNK_DIR}
+CPPFLAGS = -I ${SET_DIR} -I ${SEN_DIR} -I ${DYN_DIR} -I ${LNK_DIR} -I ${SET_LINK}
 CFLAGS = -Wall -Wextra -std=c99 -g
 LDFLAGS =
 
