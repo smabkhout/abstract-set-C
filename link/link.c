@@ -56,6 +56,8 @@ int lnk__add_after(struct link *l, struct lelement *after, struct lelement * add
 struct lelement *lnk__remove_after(struct link *l, struct lelement *after)
 {
     (void) l;
+    if (llm__is_end_mark(after->next))
+        return NULL;
     struct lelement* removed = after->next;
     after->next = removed->next;
     removed->next = NULL;
