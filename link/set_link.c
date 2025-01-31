@@ -64,7 +64,9 @@ int set__add(struct set *se, int c)
             return -1;
         struct lelement* add = malloc(sizeof(struct lelement));
         add->data = c;
-        return lnk__add_after(se->l, se->l->head, add);
+        add->next = se->l->head->next;
+        se->l->head = add;
+        return 0;
     }
     if (maillon->next->data == c)
         return -1;
@@ -98,4 +100,25 @@ void set__free(struct set* se)
         e = maillon;
     }
     free(se->l);
+}
+
+void set__print(const struct set* se)
+{
+    struct lelement* maillon = NULL;
+    int stop = 0;
+    if (llm__is_end_mark(se->l->head))
+    {
+        stop = 1;
+        puts("{}");
+    }
+    else
+        printf("{%d", se->l->head->data);
+    maillon = se->l->head->next;
+    while (!llm__is_end_mark(maillon))
+    {
+        printf(", %d", maillon->data);
+        maillon = llm__next(maillon);
+    }
+    if (!stop)
+        printf("}\n");
 }

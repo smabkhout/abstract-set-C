@@ -3,6 +3,7 @@
 #include <stdlib.h>
 
 #include "link.h"
+#include "set_link.h"
 
 void test_llm__is_end_mark()
 {
@@ -72,15 +73,110 @@ void test_lnk__remove_after()
 
 void test_find()
 {
-    printf("%s...", __func__);/*
-    struct lelement element2 = {.data=10, .next=LLM_SENTINEL_PTR};
-    struct lelement element1 = {.data=5, .next=&element2};
-    struct lelement element0 = {.data=7, .next=&element1};
-    struct link link = {.head = &element0};*/
-
+    printf("%s...", __func__);
+    struct lelement* element0 = malloc(sizeof(struct lelement));
+    struct lelement* element1 = malloc(sizeof(struct lelement));
+    struct lelement* element2 = malloc(sizeof(struct lelement));
+    struct lelement* element3 = malloc(sizeof(struct lelement));
+    struct link* link = malloc(sizeof(struct link));
+    link->head = element0;
+    element0->data = 0;
+    element0->next = element1;
+    element1->data = 5;
+    element1->next = element2;
+    element2->data = 7;
+    element2->next = element3;
+    element3->data = 12;
+    element3->next = LLM_SENTINEL_PTR;
+    assert(find(link, 7)==element1);
+    assert(find(link, 0)==NULL);
+    assert(find(link, 5)==element0);
+    assert(find(link, 12)==element2);
+    assert(find(link, 4)==element0);
+    assert(find(link, 9)==element2);
+    link->head = LLM_SENTINEL_PTR;
+    assert(find(link, 0)==NULL);
+    assert(find(link, 5)==NULL);
+    assert(find(link, 9)==NULL);
+    free(element0);
+    free(element1);
+    free(element2);
+    free(element3);
+    free(link);
     puts("PASSED");
 }
 
+void test_empty()
+{
+    printf("%s...", __func__);
+    struct set ensemble = set__empty();
+    assert(ensemble.l->head == LLM_SENTINEL_PTR);
+    set__print(&ensemble);
+    free(ensemble.l);
+    struct lelement* element0 = malloc(sizeof(struct lelement));
+    struct lelement* element1 = malloc(sizeof(struct lelement));
+    struct lelement* element2 = malloc(sizeof(struct lelement));
+    struct lelement* element3 = malloc(sizeof(struct lelement));
+    struct link* link = malloc(sizeof(struct link));
+    link->head = element0;
+    element0->data = 0;
+    element0->next = element1;
+    element1->data = 5;
+    element1->next = element2;
+    element2->data = 7;
+    element2->next = element3;
+    element3->data = 12;
+    element3->next = LLM_SENTINEL_PTR;
+    ensemble.l = link;
+    set__print(&ensemble);
+    assert(ensemble.l->head != LLM_SENTINEL_PTR);
+    free(element0);
+    free(element1);
+    free(element2);
+    free(element3);
+    free(link);
+    puts("PASSED");
+}
+
+void test_add()
+{
+    printf("%s...", __func__);
+    struct lelement* element0 = malloc(sizeof(struct lelement));
+    struct lelement* element1 = malloc(sizeof(struct lelement));
+    struct lelement* element2 = malloc(sizeof(struct lelement));
+    struct lelement* element3 = malloc(sizeof(struct lelement));
+    struct link* link = malloc(sizeof(struct link));
+    struct set ensemble = {.l = link};
+    link->head = element0;
+    element0->data = 2;
+    element0->next = element1;
+    element1->data = 5;
+    element1->next = element2;
+    element2->data = 7;
+    element2->next = element3;
+    element3->data = 12;
+    element3->next = LLM_SENTINEL_PTR;
+    assert(set__add(&ensemble, 2)<0);
+    assert(set__add(&ensemble, 5)<0);
+    assert(set__add(&ensemble, 7)<0);
+    assert(set__add(&ensemble, 12)<0);
+    assert(set__add(&ensemble, 6)==0);
+    assert(set__add(&ensemble, 6)<0);
+    set__print(&ensemble);
+    assert(set__add(&ensemble, 1)==0);
+    assert(set__add(&ensemble, 1)<0);
+    set__print(&ensemble);
+
+    link->head = LLM_SENTINEL_PTR; //link is now empty
+    free(ensemble.l->head);
+    free(element1->next);
+    free(element0);
+    free(element1);
+    free(element2);
+    free(element3);
+    free(link);
+    puts("PASSED");
+}
 
 
 
@@ -95,6 +191,8 @@ int main () {
     test_lnk__add_after();
     test_lnk__remove_after();
     test_find();
+    test_empty();
+    test_add();
     
     return EXIT_SUCCESS;
 }
