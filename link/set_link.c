@@ -1,0 +1,95 @@
+#include <stdlib.h>
+#include <limits.h>
+
+#include "link.h"
+#include "set_link.h"
+
+struct lelement * find(struct link *l, int f)
+{
+    struct lelement* e = lnk__first(l);
+    if (e->next == LLM_SENTINEL_PTR)
+        return NULL;
+    if (e->data >= f)
+        return NULL;
+    struct lelement* maillon = NULL;
+    while (!llm__is_end_mark(e) && e->data < f)
+    {
+        maillon = e;
+        e = llm__next(e);
+    }
+    return maillon;
+}
+
+struct set set__empty(void)
+{
+    struct link* l = malloc(sizeof(struct link));
+    l->head = LLM_SENTINEL_PTR;
+    struct set ensemble = {.l = l};
+    return ensemble;
+}
+
+int set__is_empty(const struct set* se)
+{
+    return se->l->head == LLM_SENTINEL_PTR;
+}
+
+int set__find(const struct set *se, int c)
+{
+    struct lelement* maillon = find(se->l, c);
+    if (maillon)
+        return maillon->data == c;
+    return 0;
+}
+
+size_t set__size(const struct set *se)
+{
+    size_t count = 0;
+    struct lelement* e = se->l->head;
+    while (!llm__is_end_mark(e))
+    {
+        e = llm__next(e);
+        ++count;
+    }
+    return count;
+}
+
+int set__add(struct set *se, int c)
+{
+    if (c<0)
+        return -1;
+    struct lelement* maillon = find(se->l, c);
+    if (maillon == NULL)
+        return -1;
+    if (maillon->next->data == c)
+        return -1;
+    struct lelement* add = malloc(sizeof(struct lelement));
+    add->data = c;
+    return lnk__add_after(se->l, maillon, add);
+}
+
+int set__remove(struct set *se, int c)
+{
+    if (c<0)
+        return -1;
+    struct lelement* maillon = find(se->l, c);
+    if (maillon == NULL)
+        return -1;
+    if (maillon->next->data != c)
+        return -1;
+    struct lelement* removed = lnk__remove_after(se->l, maillon);
+    free(removed);
+    return 0;
+}
+
+void set__free(struct set* se)
+{
+    struct lelement* e = lnk__first(se->l);
+    struct lelement* maillon = NULL;
+    while (!llm__is_end_mark(e))
+    {
+        maillon = llm__next(e);
+        free(e);
+        e = maillon;
+    }
+    free(se->l);
+}
