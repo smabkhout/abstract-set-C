@@ -38,7 +38,7 @@ int set__find(const struct set *se, int c)
     struct lelement* maillon = find(se->l, c);
     if (maillon)
         return maillon->data == c;
-    return 0;
+    return se->l->head->data == c;
 }
 
 size_t set__size(const struct set *se)
