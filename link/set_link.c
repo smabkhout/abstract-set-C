@@ -57,14 +57,14 @@ int set__add(struct set *se, int c)
 {
     if (c<0)
         return -1;
+    if (se->l->head->data == c)
+        return -1;
     struct lelement* maillon = find(se->l, c);
     if (maillon == NULL)
     {
-        if (se->l->head->data == c)
-            return -1;
         struct lelement* add = malloc(sizeof(struct lelement));
         add->data = c;
-        add->next = se->l->head->next;
+        add->next = se->l->head;
         se->l->head = add;
         return 0;
     }
