@@ -59,7 +59,11 @@ int set__add(struct set *se, int c)
         return -1;
     struct lelement* maillon = find(se->l, c);
     if (maillon == NULL)
-        return -1;
+    {
+        struct lelement* add = malloc(sizeof(struct lelement));
+        add->data = c;
+        return lnk__add_after(se->l, se->l->head, add);
+    }
     if (maillon->next->data == c)
         return -1;
     struct lelement* add = malloc(sizeof(struct lelement));
