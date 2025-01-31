@@ -81,7 +81,9 @@ int set__remove(struct set *se, int c)
         return -1;
     if (se->l->head->data == c)
     {
-        free(se->l->head);
+        struct lelement* removed = se->l->head;
+        se->l->head = se->l->head->next;
+        free(removed);
         return 0;
     }
     struct lelement* maillon = find(se->l, c);
