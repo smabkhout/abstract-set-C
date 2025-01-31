@@ -7,7 +7,7 @@
 struct lelement * find(struct link *l, int f)
 {
     struct lelement* e = lnk__first(l);
-    if (e->next == LLM_SENTINEL_PTR)
+    if (e == LLM_SENTINEL_PTR)
         return NULL;
     if (e->data >= f)
         return NULL;

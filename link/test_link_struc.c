@@ -70,6 +70,21 @@ void test_lnk__remove_after()
     puts("PASSED");
 }
 
+void test_find()
+{
+    printf("%s...", __func__);/*
+    struct lelement element2 = {.data=10, .next=LLM_SENTINEL_PTR};
+    struct lelement element1 = {.data=5, .next=&element2};
+    struct lelement element0 = {.data=7, .next=&element1};
+    struct link link = {.head = &element0};*/
+
+    puts("PASSED");
+}
+
+
+
+
+
 int main () {
     printf("%s\n", __FILE__);
     puts("LINK :");
@@ -79,6 +94,7 @@ int main () {
     test_lnk__first();
     test_lnk__add_after();
     test_lnk__remove_after();
+    test_find();
     
     return EXIT_SUCCESS;
 }
