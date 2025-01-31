@@ -37,7 +37,7 @@ int set__find(const struct set *se, int c)
 {
     struct lelement* maillon = find(se->l, c);
     if (maillon)
-        return maillon->data == c;
+        return maillon->next->data == c;
     return se->l->head->data == c;
 }
 
