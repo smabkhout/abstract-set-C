@@ -166,10 +166,9 @@ void test_add()
     assert(set__add(&ensemble, 1)==0);
     assert(set__add(&ensemble, 1)<0);
     set__print(&ensemble);
-
-    link->head = LLM_SENTINEL_PTR; //link is now empty
     free(ensemble.l->head);
     free(element1->next);
+    link->head = LLM_SENTINEL_PTR; //link is now empty
     free(element0);
     free(element1);
     free(element2);
