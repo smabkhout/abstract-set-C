@@ -4,7 +4,7 @@ DYN_DIR = dynamic
 LNK_DIR=link
 SET_LINK = set_link
 
-BIN = sentinel_struc dynamic_struc link_struc af_sentinel af_dynamic af_link
+BIN = sentinel_struc dynamic_struc link_struc af_sentinel af_dynamic af_link sentinel_func
 
 CC ?= cc
 CPPFLAGS = -I ${SET_DIR} -I ${SEN_DIR} -I ${DYN_DIR} -I ${LNK_DIR} -I ${SET_LINK}
@@ -71,3 +71,6 @@ af_dynamic: ${SET_DIR}/affectation.c set_dynamic.o
 af_link: ${SET_DIR}/affectation.c link.o set_link.o
 	${CC} ${CPPFLAGS} ${CFLAGS} -D LINK $< -o affectation.o -c
 	${CC} ${CPPFLAGS} ${CFLAGS} link.o set_link.o affectation.o -o $@
+
+sentinel_func :
+	echo "Toupi"

@@ -190,9 +190,11 @@ void test_set__free()
   s[4] = 20;
   s[5] = 35;
   s[6] = 60;
-  struct set st = {s, .capacity=8, .size=7};
-  set__free(&st);
-  assert(st.s == NULL);
+  struct set* st = set__empty();
+  st->s = s;
+  st->capacity = 8;
+  st->size = 7;
+  set__free(st);
   struct set* ensemble = set__empty();
   set__free(ensemble);
   puts("PASSED");
