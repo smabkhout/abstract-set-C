@@ -109,9 +109,9 @@ void test_find()
 void test_set__empty()
 {
     printf("%s...", __func__);
-    struct set ensemble = set__empty();
-    assert(ensemble.l->head == LLM_SENTINEL_PTR);
-    free(ensemble.l);
+    struct set* ensemble = set__empty();
+    assert(ensemble->l->head == LLM_SENTINEL_PTR);
+    free(ensemble->l);
     struct lelement* element0 = malloc(sizeof(struct lelement));
     struct lelement* element1 = malloc(sizeof(struct lelement));
     struct lelement* element2 = malloc(sizeof(struct lelement));
@@ -126,22 +126,23 @@ void test_set__empty()
     element2->next = element3;
     element3->data = 12;
     element3->next = LLM_SENTINEL_PTR;
-    ensemble.l = link;
-    assert(ensemble.l->head != LLM_SENTINEL_PTR);
+    ensemble->l = link;
+    assert(ensemble->l->head != LLM_SENTINEL_PTR);
     free(element0);
     free(element1);
     free(element2);
     free(element3);
     free(link);
+    free(ensemble);
     puts("PASSED");
 }
 
 void test_set__is_empty()
 {
     printf("%s...", __func__);
-    struct set ensemble = set__empty();
-    assert(set__is_empty(&ensemble));
-    free(ensemble.l);
+    struct set* ensemble = set__empty();
+    assert(set__is_empty(ensemble));
+    free(ensemble->l);
     struct lelement* element0 = malloc(sizeof(struct lelement));
     struct lelement* element1 = malloc(sizeof(struct lelement));
     struct lelement* element2 = malloc(sizeof(struct lelement));
@@ -156,20 +157,21 @@ void test_set__is_empty()
     element2->next = element3;
     element3->data = 12;
     element3->next = LLM_SENTINEL_PTR;
-    ensemble.l = link;
-    assert(!set__is_empty(&ensemble));
+    ensemble->l = link;
+    assert(!set__is_empty(ensemble));
     free(element0);
     free(element1);
     free(element2);
     free(element3);
     free(link);
+    free(ensemble);
     puts("PASSED");
 }
 
 void test_set__find()
 {
     printf("%s...", __func__);
-    struct set ensemble = set__empty();
+    struct set* ensemble = set__empty();
     struct lelement* element0 = malloc(sizeof(struct lelement));
     struct lelement* element1 = malloc(sizeof(struct lelement));
     struct lelement* element2 = malloc(sizeof(struct lelement));
@@ -184,30 +186,31 @@ void test_set__find()
     element2->next = element3;
     element3->data = 12;
     element3->next = LLM_SENTINEL_PTR;
-    free(ensemble.l);
-    ensemble.l = link;
-    assert(set__find(&ensemble, 7));
-    assert(set__find(&ensemble, 0));
-    assert(set__find(&ensemble, 5));
-    assert(set__find(&ensemble, 12));
-    assert(!set__find(&ensemble, 4));
-    assert(!set__find(&ensemble, 9));
+    free(ensemble->l);
+    ensemble->l = link;
+    assert(set__find(ensemble, 7));
+    assert(set__find(ensemble, 0));
+    assert(set__find(ensemble, 5));
+    assert(set__find(ensemble, 12));
+    assert(!set__find(ensemble, 4));
+    assert(!set__find(ensemble, 9));
     link->head = LLM_SENTINEL_PTR;
-    assert(!set__find(&ensemble, 0));
-    assert(!set__find(&ensemble, 5));
-    assert(!set__find(&ensemble, 9));
+    assert(!set__find(ensemble, 0));
+    assert(!set__find(ensemble, 5));
+    assert(!set__find(ensemble, 9));
     free(element0);
     free(element1);
     free(element2);
     free(element3);
-    free(ensemble.l);
+    free(ensemble->l);
+    free(ensemble);
     puts("PASSED");
 }
 
 void test_set__add()
 {
     printf("%s...", __func__);
-    struct set ensemble = set__empty();
+    struct set* ensemble = set__empty();
     struct lelement* element0 = malloc(sizeof(struct lelement));
     struct lelement* element1 = malloc(sizeof(struct lelement));
     struct lelement* element2 = malloc(sizeof(struct lelement));
@@ -222,36 +225,37 @@ void test_set__add()
     element2->next = element3;
     element3->data = 12;
     element3->next = LLM_SENTINEL_PTR;
-    free(ensemble.l);
-    ensemble.l = link;
-    assert(set__add(&ensemble, 2)<0);
-    assert(set__add(&ensemble, 5)<0);
-    assert(set__add(&ensemble, 7)<0);
-    assert(set__add(&ensemble, 12)<0);
-    assert(set__add(&ensemble, 6)==0);
-    assert(set__add(&ensemble, 6)<0);
-    assert(set__add(&ensemble, 1)==0);
-    assert(set__add(&ensemble, 1)<0);
-    free(ensemble.l->head);
+    free(ensemble->l);
+    ensemble->l = link;
+    assert(set__add(ensemble, 2)<0);
+    assert(set__add(ensemble, 5)<0);
+    assert(set__add(ensemble, 7)<0);
+    assert(set__add(ensemble, 12)<0);
+    assert(set__add(ensemble, 6)==0);
+    assert(set__add(ensemble, 6)<0);
+    assert(set__add(ensemble, 1)==0);
+    assert(set__add(ensemble, 1)<0);
+    free(ensemble->l->head);
     free(element1->next);
     link->head = LLM_SENTINEL_PTR; //link is now empty
-    assert(set__add(&ensemble, 3)==0);
-    assert(set__add(&ensemble, 5)==0);
-    assert(set__add(&ensemble, 3)<0);
-    free(ensemble.l->head->next);
-    free(ensemble.l->head);
+    assert(set__add(ensemble, 3)==0);
+    assert(set__add(ensemble, 5)==0);
+    assert(set__add(ensemble, 3)<0);
+    free(ensemble->l->head->next);
+    free(ensemble->l->head);
     free(element0);
     free(element1);
     free(element2);
     free(element3);
     free(link);
+    free(ensemble);
     puts("PASSED");
 }
 
 void test_set__size()
 {
     printf("%s...", __func__);
-    struct set ensemble = set__empty();
+    struct set* ensemble = set__empty();
     struct lelement* element0 = malloc(sizeof(struct lelement));
     struct lelement* element1 = malloc(sizeof(struct lelement));
     struct lelement* element2 = malloc(sizeof(struct lelement));
@@ -266,22 +270,23 @@ void test_set__size()
     element2->next = element3;
     element3->data = 12;
     element3->next = LLM_SENTINEL_PTR;
-    free(ensemble.l);
-    ensemble.l = link;
-    assert(set__size(&ensemble)==4);
-    assert(set__add(&ensemble, 6)==0);
-    assert(set__size(&ensemble)==5);
-    assert(set__add(&ensemble, 1)==0);
-    assert(set__size(&ensemble)==6);
-    free(ensemble.l->head);
+    free(ensemble->l);
+    ensemble->l = link;
+    assert(set__size(ensemble)==4);
+    assert(set__add(ensemble, 6)==0);
+    assert(set__size(ensemble)==5);
+    assert(set__add(ensemble, 1)==0);
+    assert(set__size(ensemble)==6);
+    free(ensemble->l->head);
     free(element1->next);
     link->head = LLM_SENTINEL_PTR; //link is now empty
-    assert(set__size(&ensemble)==0);
+    assert(set__size(ensemble)==0);
     free(element0);
     free(element1);
     free(element2);
     free(element3);
     free(link);
+    free(ensemble);
     puts("PASSED");
 }
 

@@ -49,18 +49,20 @@ void test_shift_left()
 void test_set__empty()
 {
   printf("%s...", __func__);
-  struct set ensemble = set__empty();
-  assert(ensemble.s == NULL);
-  assert(ensemble.capacity == 0);
-  assert(ensemble.size == 0);
+  struct set* ensemble = set__empty();
+  assert(ensemble->s == NULL);
+  assert(ensemble->capacity == 0);
+  assert(ensemble->size == 0);
+  free(ensemble);
   puts("PASSED");
 }
 
 void test_set__is_empty()
 {
   printf("%s...", __func__);
-  struct set ensemble = set__empty();
-  assert(set__is_empty(&ensemble));
+  struct set* ensemble = set__empty();
+  assert(set__is_empty(ensemble));
+  free(ensemble);
   int* s = malloc(8*sizeof(int));
   s[0] = 1;
   s[1] = 2;
@@ -117,10 +119,11 @@ void test_set__add()
   assert(st.s[6]==25);
   assert(st.capacity == 16);
   assert(st.size == 9);
-  struct set vide = set__empty();
-  assert(set__add(&vide, 7)==0);
-  assert(vide.s[0]==7);
-  free(vide.s);
+  struct set* vide = set__empty();
+  assert(set__add(vide, 7)==0);
+  assert(vide->s[0]==7);
+  free(vide->s);
+  free(vide);
   free(st.s);
   puts("PASSED");
 }
@@ -148,8 +151,9 @@ void test_set__remove()
   assert(st.s[3]==60);
   assert(st.capacity == 4);
   assert(st.size == 4);
-  struct set vide = set__empty();
-  assert(set__remove(&vide, 7)<0);
+  struct set* vide = set__empty();
+  assert(set__remove(vide, 7)<0);
+  free(vide);
   free(st.s);
 
   puts("PASSED");
@@ -168,8 +172,9 @@ void test_set__size()
   s[6] = 60;
   struct set st = {s, .capacity=8, .size=7};
   assert(set__size(&st)==7);
-  struct set ensemble = set__empty();
-  assert(set__size(&ensemble)==0);
+  struct set* ensemble = set__empty();
+  assert(set__size(ensemble)==0);
+  free(ensemble);
   free(st.s);
   puts("PASSED");
 }
@@ -188,9 +193,8 @@ void test_set__free()
   struct set st = {s, .capacity=8, .size=7};
   set__free(&st);
   assert(st.s == NULL);
-  struct set ensemble = set__empty();
-  set__free(&ensemble);
-  assert(ensemble.s == NULL);
+  struct set* ensemble = set__empty();
+  set__free(ensemble);
   puts("PASSED");
 }
 

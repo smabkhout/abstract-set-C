@@ -1,10 +1,11 @@
 #include "set_sentinel.h"
+#include <stdlib.h>
 
 #define UNUSED(x) (void)(x)
 
 void set__free(struct set* se)
 {
-    UNUSED(se);
+    free(se);
 }
 
 
@@ -43,10 +44,11 @@ void shift_left(int s[], size_t begin)
     }
 }
 
-struct set set__empty()
+struct set* set__empty()
 {
-    struct set ensemble = {{SET__BOUND}};
-    ensemble.s[SET__SIZE-1] = SET__CANARY;
+    struct set* ensemble = malloc(sizeof(struct set));
+    ensemble->s[0] = SET__BOUND;
+    ensemble->s[SET__SIZE-1] = SET__CANARY;
     return ensemble;
 }
 

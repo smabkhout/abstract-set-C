@@ -4,7 +4,7 @@ DYN_DIR = dynamic
 LNK_DIR=link
 SET_LINK = set_link
 
-BIN = sentinel_struc dynamic_struc link_struc
+BIN = sentinel_struc dynamic_struc link_struc af_sentinel af_dynamic af_link
 
 CC ?= cc
 CPPFLAGS = -I ${SET_DIR} -I ${SEN_DIR} -I ${DYN_DIR} -I ${LNK_DIR} -I ${SET_LINK}
@@ -59,3 +59,15 @@ test_link_struc.o : ${LNK_DIR}/test_link_struc.c ${LNK_DIR}/set_link.h ${LNK_DIR
 
 link_struc: test_link_struc.o set_link.o link.o
 	${CC} test_link_struc.o set_link.o link.o -o $@ ${LDFLAGS}
+
+af_sentinel: ${SET_DIR}/affectation.c set_sentinel.o
+	${CC} ${CPPFLAGS} ${CFLAGS} -D SENTINEL $< -o affectation.o -c
+	${CC} ${CPPFLAGS} ${CFLAGS} set_sentinel.o affectation.o -o $@
+
+af_dynamic: ${SET_DIR}/affectation.c set_dynamic.o
+	${CC} ${CPPFLAGS} ${CFLAGS} -D DYNAMIC $< -o affectation.o -c
+	${CC} ${CPPFLAGS} ${CFLAGS} set_dynamic.o affectation.o -o $@
+
+af_link: ${SET_DIR}/affectation.c link.o set_link.o
+	${CC} ${CPPFLAGS} ${CFLAGS} -D LINK $< -o affectation.o -c
+	${CC} ${CPPFLAGS} ${CFLAGS} link.o set_link.o affectation.o -o $@

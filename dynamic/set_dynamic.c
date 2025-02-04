@@ -40,10 +40,13 @@ void shift_left(int s[], size_t begin, size_t end)
     }
 }
 
-struct set set__empty()
+struct set* set__empty()
 {
-    struct set s = {.s = NULL, .capacity = 0, .size = 0};
-    return s;
+    struct set* ensemble = malloc(sizeof(struct set));
+    ensemble->capacity = 0;
+    ensemble->size = 0;
+    ensemble->s = NULL;
+    return ensemble;
 }
 
 int set__is_empty(const struct set *se)
@@ -129,6 +132,7 @@ void set__free(struct set *se)
         free(se->s);
         se->s = NULL;
     }
+    free(se);
 }
 
 void set__print(const struct set *se)

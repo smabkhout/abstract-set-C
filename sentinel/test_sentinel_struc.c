@@ -1,5 +1,6 @@
 #include <assert.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "set_sentinel.h"
 
@@ -75,20 +76,20 @@ void test_shift_left()
 void test_set__empty()
 {
   printf("%s...", __func__);
-  struct set ensemble = set__empty();
-  assert(ensemble.s[0] == SET__BOUND);
-  struct set st = {{1,2,3,4, SET__BOUND}};
-  assert(st.s[0] != SET__BOUND);
+  struct set* ensemble = set__empty();
+  assert(ensemble->s[0] == SET__BOUND);
+  free(ensemble);
   puts("PASSED");
 }
 
 void test_set__is_empty()
 {
   printf("%s...", __func__);
-  struct set ensemble = set__empty();
-  assert(set__is_empty(&ensemble));
+  struct set* ensemble = set__empty();
+  assert(set__is_empty(ensemble));
   struct set st = {{1,2,3,4, SET__BOUND}};
   assert(!set__is_empty(&st));
+  free(ensemble);
   puts("PASSED");
 }
 
@@ -111,8 +112,9 @@ void test_set__size()
   assert(set__size(&st)==4);
   struct set se = {{1, SET__BOUND,12}};
   assert(set__size(&se)==1);
-  struct set ensemble = set__empty();
-  assert(set__size(&ensemble)==0);
+  struct set* ensemble = set__empty();
+  assert(set__size(ensemble)==0);
+  free(ensemble);
   puts("PASSED");
 }
 

@@ -20,11 +20,12 @@ struct lelement * find(struct link *l, int f)
     return maillon;
 }
 
-struct set set__empty(void)
+struct set* set__empty(void)
 {
+    struct set* ensemble = malloc(sizeof(struct set));
     struct link* l = malloc(sizeof(struct link));
     l->head = LLM_SENTINEL_PTR;
-    struct set ensemble = {.l = l};
+    ensemble->l = l;
     return ensemble;
 }
 
@@ -107,6 +108,7 @@ void set__free(struct set* se)
         e = maillon;
     }
     free(se->l);
+    free(se);
 }
 
 void set__print(const struct set* se)
