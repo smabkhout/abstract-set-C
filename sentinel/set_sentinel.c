@@ -47,7 +47,7 @@ void shift_left(int s[], size_t begin)
 struct set* set__filter(const struct set* s, int (*filter)(int))
 {
     struct set* filtered = set__empty();
-    int i = 0;
+    size_t i = 0;
     while (s->s[i] != SET__BOUND)
     {
         if (filter(s->s[i]))
