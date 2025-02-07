@@ -50,6 +50,7 @@ int main(void) {
   printf("%s\n", __FILE__);
 
   test_create_set();
+  test_set_add_elements();
 
   return 0;
 }
