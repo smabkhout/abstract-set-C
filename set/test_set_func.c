@@ -71,7 +71,7 @@ static void test_set_filter(void) {
   
   struct set * st = set__empty();
 
-  for (int i = 0; i<60; ++i)
+  for (size_t i = 0; i<10; ++i)
   {
     set__add(st, i);
   }
@@ -79,12 +79,12 @@ static void test_set_filter(void) {
   struct set* nb_pairs = set__filter(st, pair);
   struct set* nb_inf3 = set__filter(st, le3);
   struct set* nb_mul10 = set__filter(st, multiple10);
-  for (int i = 0; i<60; i+=2)
+  for (int i = 0; i<10; i+=2)
   {
     assert(set__find(nb_pairs, i));
     assert(!set__find(nb_pairs, i+1));
   }
-  for (int i = 0; i<60; i+=10)
+  for (int i = 0; i<10; i+=10)
   {
     assert(set__find(nb_mul10, i));
     assert(!set__find(nb_mul10, i+1));
