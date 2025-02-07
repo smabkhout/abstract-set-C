@@ -40,6 +40,17 @@ void shift_left(int s[], size_t begin, size_t end)
     }
 }
 
+struct set* set__filter(const struct set* s, int (*filter)(int))
+{
+    struct set* filtered = set__empty();
+    for(int i = 0; i<s->size; ++i)
+    {
+        if (filter(s->s[i]))
+            set__add(filtered, s->s[i]);
+    }
+    return filtered;
+}
+
 struct set* set__empty()
 {
     struct set* ensemble = malloc(sizeof(struct set));

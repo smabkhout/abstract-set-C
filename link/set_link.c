@@ -20,6 +20,21 @@ struct lelement * find(struct link *l, int f)
     return maillon;
 }
 
+struct set* set__filter(const struct set* s, int (*filter)(int))
+{
+    struct set* filtered = set__empty();
+    struct lelement* e = lnk__first(s->l);
+    struct lelement* maillon = NULL;
+    while (!llm__is_end_mark(e))
+    {
+        maillon = llm__next(e);
+        if (filter(e->data))
+            set__add(filtered, e->data);
+        e = maillon;
+    }
+    return filtered;
+}
+
 struct set* set__empty(void)
 {
     struct set* ensemble = malloc(sizeof(struct set));

@@ -6,6 +6,8 @@
 
 struct set;
 
+struct set* set__filter(const struct set* s, int (*filter)(int));
+
 // Return a struct set representing the empty set
 struct set* set__empty(void);
 
