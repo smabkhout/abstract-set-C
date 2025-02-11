@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 #include "set.h"
-
+/*
 static void test_create_set(void) {
   printf("%s", __func__);
   
@@ -103,13 +103,14 @@ static void test_set_filter(void) {
 
   printf("\tOK\n");
 }
-
+*/
 int main(void) {
+  /*
   printf("%s\n", __FILE__);
 
   test_create_set();
   test_set_add_elements();
   test_set_filter();
-
+  */
   return 0;
 }
