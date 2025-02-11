@@ -76,10 +76,12 @@ size_t set__size(const struct set *se)
 
 int set__add(struct set *se, void *c)
 {
+    /*
     if (set__is_empty(se))
         return -1;
     if (se->cmp(se->l->head->data, c) == 0)
         return -1;
+        */
     struct lelement *maillon = find(se->l, c, se->cmp);
     if (maillon == NULL)
     {
