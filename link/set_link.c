@@ -4,15 +4,15 @@
 #include "link.h"
 #include "set_link.h"
 
-struct lelement * find(struct link *l, void* f, int (*dcmp)(const void*, const void*))
+struct lelement * find(struct link *l, void* f, int (*cmp)(const void*, const void*))
 {
     struct lelement* e = lnk__first(l);
     if (e == LLM_SENTINEL_PTR)
         return NULL;
-    if (dcmp(e->data, f) >= 0) 
+    if (cmp(e->data, f) >= 0) 
         return NULL;
     struct lelement* maillon = NULL;
-    while (!llm__is_end_mark(e) && dcmp(e->data, f) < 0)
+    while (!llm__is_end_mark(e) && cmp(e->data, f) < 0)
     {
         maillon = e;
         e = llm__next(e);
@@ -22,7 +22,7 @@ struct lelement * find(struct link *l, void* f, int (*dcmp)(const void*, const v
 
 struct set* set__filter(const struct set* s, int (*filter)(void*))
 {
-    struct set* filtered = set__empty(s->dcmp, s->dcopy, s->dfree);
+    struct set* filtered = set__empty(s->cmp, s->dcopy, s->dfree);
     struct lelement* e = lnk__first(s->l);
     struct lelement* maillon = NULL;
     while (!llm__is_end_mark(e))
@@ -35,7 +35,7 @@ struct set* set__filter(const struct set* s, int (*filter)(void*))
     return filtered;
 }
 
-struct set* set__empty(int (*dcmp)(const void*, const void*),
+struct set* set__empty(int (*cmp)(const void*, const void*),
                         void * (*dcopy)(void const *),
                         void (*dfree)(void *))
 {
@@ -43,7 +43,7 @@ struct set* set__empty(int (*dcmp)(const void*, const void*),
     struct link* l = malloc(sizeof(struct link));
     l->head = LLM_SENTINEL_PTR;
     ensemble->l = l;
-    ensemble->dcmp = dcmp;
+    ensemble->cmp = cmp;
     ensemble->dcopy = dcopy;
     ensemble->dfree = dfree;
     return ensemble;
@@ -56,10 +56,10 @@ int set__is_empty(const struct set* se)
 
 int set__find(const struct set *se, void* c)
 {
-    struct lelement* maillon = find(se->l, c, se->dcmp);
+    struct lelement* maillon = find(se->l, c, se->cmp);
     if (maillon)
-        return se->dcmp(maillon->next->data, c) == 0;
-    return se->dcmp(se->l->head->data, c) == 0;
+        return se->cmp(maillon->next->data, c) == 0;
+    return se->cmp(se->l->head->data, c) == 0;
 }
 
 size_t set__size(const struct set *se)
@@ -76,9 +76,9 @@ size_t set__size(const struct set *se)
 
 int set__add(struct set *se, void* c)
 {
-    if (se->dcmp(se->l->head->data, c) == 0)
+    if (se->cmp(se->l->head->data, c) == 0)
         return -1;
-    struct lelement* maillon = find(se->l, c, se->dcmp);
+    struct lelement* maillon = find(se->l, c, se->cmp);
     if (maillon == NULL)
     {
         struct lelement* add = malloc(sizeof(struct lelement));
@@ -87,7 +87,7 @@ int set__add(struct set *se, void* c)
         se->l->head = add;
         return 0;
     }
-    if (se->dcmp(maillon->next->data, c) == 0)
+    if (se->cmp(maillon->next->data, c) == 0)
         return -1;
     struct lelement* add = malloc(sizeof(struct lelement));
     add->data = c;
@@ -104,10 +104,10 @@ int set__remove(struct set *se, void* c)
         free(removed);
         return 0;
     }
-    struct lelement* maillon = find(se->l, c, se->dcmp);
+    struct lelement* maillon = find(se->l, c, se->cmp);
     if (maillon == NULL)
         return -1;
-    if (se->dcmp(maillon->next->data, c) != 0)
+    if (se->cmp(maillon->next->data, c) != 0)
         return -1;
     struct lelement* removed = lnk__remove_after(se->l, maillon);
     se->dfree(removed->data);

@@ -7,7 +7,7 @@ struct link;
 
 struct set {
   struct link *l;
-  int (*dcmp)(const void*, const void*);
+  int (*cmp)(const void*, const void*);
   void * (*dcopy)(void const *);
   void (*dfree)(void *);
 };
