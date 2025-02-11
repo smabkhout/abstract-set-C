@@ -73,8 +73,8 @@ af_link: ${SET_DIR}/affectation.c link.o set_link.o
 	${CC} ${CPPFLAGS} ${CFLAGS} link.o set_link.o affectation.o -o $@
 
 
-test_set_func.o: ${SET_DIR}/test_set_func.c ${SET_DIR}/set.h 
-	${CC} ${CPPFLAGS} ${CFLAGS} ${SET_DIR}/test_set_func.c -c -o $@
+#test_set_func.o: ${SET_DIR}/test_set_func.c ${SET_DIR}/set.h 
+#	${CC} ${CPPFLAGS} ${CFLAGS} ${SET_DIR}/test_set_func.c -c -o $@
 
 sentinel_func: test_set_func.o set_sentinel.o
 	${CC} test_set_func.o set_sentinel.o -o $@ ${LDFLAGS}

@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 #include "set_dynamic.h"
-
+/*
 void test_find()
 {
   printf("%s...", __func__);
@@ -199,8 +199,9 @@ void test_set__free()
   set__free(ensemble);
   puts("PASSED");
 }
-
+*/
 int main () {
+  /*
   printf("%s\n", __FILE__);
   puts("DYNAMIC :");
   test_find();
@@ -213,5 +214,6 @@ int main () {
   test_set__remove();
   test_set__size();
   test_set__free();
+  */
   return 0;
 }

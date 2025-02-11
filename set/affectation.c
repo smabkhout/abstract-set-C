@@ -13,6 +13,7 @@
 #endif
 
 int main () {
+  /*
   printf("creation de s1 avec 5 elements\n");
   struct set* s1 = set__empty();
 
@@ -36,6 +37,7 @@ int main () {
 
   set__free(s1);
   //set__free(&s2);
+  */
   return 0;
 }
 

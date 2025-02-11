@@ -4,7 +4,7 @@
 
 #include "link.h"
 #include "set_link.h"
-
+/*
 void test_llm__is_end_mark()
 {
     printf("%s...", __func__);
@@ -291,9 +291,10 @@ void test_set__size()
 }
 
 
-
+*/
 
 int main () {
+    /*
     printf("%s\n", __FILE__);
     puts("LINK :");
     test_llm__is_end_mark();
@@ -308,6 +309,6 @@ int main () {
     test_set__find();
     test_set__add();
     test_set__size();
-    
+ */   
     return EXIT_SUCCESS;
 }

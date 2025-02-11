@@ -6,7 +6,7 @@ struct link {
 };
 
 struct lelement {
-  int data;
+  void* data;
   struct lelement *next;
 };
 

@@ -4,7 +4,11 @@
 
 #include "link.h"
 
-const struct lelement sentinel = {INT_MAX, 
+#ifndef MAX_INT
+#define MAX_INT ((void*) 0x2)
+#endif
+
+const struct lelement sentinel = {MAX_INT, 
 					 (struct lelement *) &sentinel}; 
 
 int llm__is_end_mark(const struct lelement *e)

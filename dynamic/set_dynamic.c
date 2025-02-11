@@ -1,17 +1,15 @@
 #include "set_dynamic.h"
 
-size_t find(int const s[], size_t size, int c)
+size_t find(void* const s[], size_t size, void* c, int (*dcmp)(const void*, const void*))
 {
-    if (c < 0)
-        return size;
     size_t begin = 0;
     size_t end = size;
     size_t middle = size/2;
     while(begin<end)
     {
-        if (c==s[middle])
+        if (dcmp(c, s[middle]) == 0)
             return middle;
-        if (c<s[middle])
+        if ((dcmp(c, s[middle]) < 0))
         {
             end = middle;
         }
@@ -24,7 +22,7 @@ size_t find(int const s[], size_t size, int c)
     return middle;
 }
 
-void shift_right(int s[], size_t begin, size_t end)
+void shift_right(void* s[], size_t begin, size_t end)
 {
     for (size_t i = end; i > begin; --i)
     {
@@ -32,7 +30,7 @@ void shift_right(int s[], size_t begin, size_t end)
     }
 }
 
-void shift_left(int s[], size_t begin, size_t end)
+void shift_left(void* s[], size_t begin, size_t end)
 {
     for (size_t i = begin; i < end; ++i)
     {
@@ -40,9 +38,9 @@ void shift_left(int s[], size_t begin, size_t end)
     }
 }
 
-struct set* set__filter(const struct set* s, int (*filter)(int))
+struct set* set__filter(const struct set* s, int (*filter)(void*))
 {
-    struct set* filtered = set__empty();
+    struct set* filtered = set__empty(s->dcmp, s->dcopy, s->dfree);
     for(size_t i = 0; i<s->size; ++i)
     {
         if (filter(s->s[i]))
@@ -51,12 +49,17 @@ struct set* set__filter(const struct set* s, int (*filter)(int))
     return filtered;
 }
 
-struct set* set__empty()
+struct set* set__empty(int (*dcmp)(const void*, const void*),
+                        void * (*dcopy)(void const *),
+                        void (*dfree)(void *))
 {
     struct set* ensemble = malloc(sizeof(struct set));
     ensemble->capacity = 0;
     ensemble->size = 0;
     ensemble->s = NULL;
+    ensemble->dcmp = dcmp;
+    ensemble->dcopy = dcopy;
+    ensemble->dfree = dfree;
     return ensemble;
 }
 
@@ -65,54 +68,51 @@ int set__is_empty(const struct set *se)
     return se->size == 0;
 }
 
-int set__find(const struct set *se, int c)
+int set__find(const struct set *se, void* c)
 {
-    size_t i = find(se->s, se->size, c);
+    size_t i = find(se->s, se->size, c, se->dcmp);
     if (i == se->size)
         return 0;
-    return se->s[i] == c;
+    return se->dcmp(se->s[i], c) == 0;
 }
 
-int set__add(struct set *se, int c)
+int set__add(struct set *se, void* c)
 {
-    if (c < 0)
-        return -1;
     if (se->size == 0)
     {
-        se->s = malloc(sizeof(int));
+        se->s = malloc(sizeof(*c));
         se->s[0] = c;
         se->capacity = 1;
         se->size = 1;
         return 0;
     }
-    size_t indice = find(se->s, se->size, c);
+    size_t indice = find(se->s, se->size, c, se->dcmp);
     if (indice < se->size)
     {
-        if (se->s[indice] == c)
+        if (se->dcmp(se->s[indice], c) == 0)
             return -1;
     }
     if (se->size >= se->capacity)
     {
         se->capacity *= 2;
-        se->s = realloc(se->s, se->capacity * sizeof(int));
+        se->s = realloc(se->s, se->capacity * sizeof(*c));
     }
     shift_right(se->s, indice, se->size);
-    se->s[indice] = c;
+    se->s[indice] = se->dcopy(c);
     ++se->size;
     return 0;
 }
 
-int set__remove(struct set *se, int c)
+int set__remove(struct set *se, void* c)
 {
-    if (c < 0)
-        return -1;
     if (se->size == 0)
         return -1;
-    size_t indice = find(se->s, se->size, c);
+    size_t indice = find(se->s, se->size, c, se->dcmp);
     if (indice == se->size)
         return -1;
-    if (se->s[indice] == c)
+    if (se->dcmp(se->s[indice], c) == 0)
     {
+        se->dfree(se->s[indice]);
         shift_left(se->s, indice + 1, se->size);
         se->size -= 1;
         if (se->size == 0)
@@ -123,7 +123,7 @@ int set__remove(struct set *se, int c)
         if (se->size <= se->capacity / 2)
         {
             se->capacity = se->capacity / 2;
-            se->s = realloc(se->s, se->capacity * sizeof(int));
+            se->s = realloc(se->s, se->capacity * sizeof(*c));
         }
         return 0;
     }
@@ -146,13 +146,10 @@ void set__free(struct set *se)
     free(se);
 }
 
-void set__print(const struct set *se)
+void set__print(const struct set * se, void (*print)(void *))
 {
-    size_t i = 0;
-    printf("{%d", se->s[i]);
-    for (size_t i = 1; i < se->size; ++i)
+    for (size_t i = 0; i < se->size; ++i)
     {
-        printf(", %d", se->s[i]);
+        print(se->s[i]);
     }
-    printf("}\n");
 }
