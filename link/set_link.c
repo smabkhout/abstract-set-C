@@ -91,6 +91,9 @@ int set__add(struct set *se, void *c)
         se->l->head = add;
         return 0;
     }
+    struct lelement *next = maillon->next;
+    int b = next->data;
+    int a = se->cmp(b, c);
     if (se->cmp(maillon->next->data, c) == 0)
         return -1;
     struct lelement *add = malloc(sizeof(struct lelement));
