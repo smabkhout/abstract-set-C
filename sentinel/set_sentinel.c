@@ -96,7 +96,8 @@ int set__add(struct set *se, void* c)
     if (se->s[SET__SIZE-1]!=SET__CANARY)
         return -1;
     size_t indice = find(se->s, c, se->cmp);
-    if (se->cmp(se->s[indice], c) == 0)
+    void* t = se->s[indice];
+    if (se->cmp(t, c) == 0)
         return -1;
     shift_right(se->s, indice);
     se->s[indice] = se->copy(c);
