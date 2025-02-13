@@ -9,12 +9,12 @@ void set__free(struct set* se)
 }
 
 
-size_t find(void* const s[], void* c, int (*dcmp)(const void*, const void*))
+size_t find(void* const s[], void* c, int (*cmp)(const void*, const void*))
 {
     int i = 0;
-    while ((s[i] != SET__BOUND) && (dcmp(s[i], c) <= 0))
+    while ((s[i] != SET__BOUND) && (cmp(s[i], c) <= 0))
     {
-        if (dcmp(s[i], c))
+        if (cmp(s[i], c))
             return i;
         ++i;
     }
@@ -46,7 +46,7 @@ void shift_left(void* s[], size_t begin)
 
 struct set* set__filter(const struct set* s, int (*filter)(void*))
 {
-    struct set* filtered = set__empty(s->dcmp, s->dcopy, s->dfree);
+    struct set* filtered = set__empty(s->cmp, s->copy, s->del);
     size_t i = 0;
     while (i<set__size(s))
     {
@@ -57,16 +57,16 @@ struct set* set__filter(const struct set* s, int (*filter)(void*))
     return filtered;
 }
 
-struct set* set__empty(int (*dcmp)(const void*, const void*),
-                        void * (*dcopy)(void const *),
-                        void (*dfree)(void *))
+struct set* set__empty(int (*cmp)(const void*, const void*),
+                        void * (*copy)(void const *),
+                        void (*del)(void *))
 {
     struct set* ensemble = malloc(sizeof(struct set));
     ensemble->s[0] = SET__BOUND;
     ensemble->s[SET__SIZE-1] = SET__CANARY;
-    ensemble->dcmp = dcmp;
-    ensemble->dcopy = dcopy;
-    ensemble->dfree = dfree;
+    ensemble->cmp = cmp;
+    ensemble->copy = copy;
+    ensemble->del = del;
     return ensemble;
 }
 
@@ -77,8 +77,8 @@ int set__is_empty(const struct set* se)
 
 int set__find(const struct set *se, void* c)
 {
-    size_t i = find(se->s, c, se->dcmp);
-    return se->dcmp(se->s[i], c) == 0;
+    size_t i = find(se->s, c, se->cmp);
+    return se->cmp(se->s[i], c) == 0;
 }
 
 size_t set__size(const struct set *se)
@@ -95,20 +95,20 @@ int set__add(struct set *se, void* c)
 {
     if (se->s[SET__SIZE-1]!=SET__CANARY)
         return -1;
-    size_t indice = find(se->s, c, se->dcmp);
-    if (se->dcmp(se->s[indice], c) == 0)
+    size_t indice = find(se->s, c, se->cmp);
+    if (se->cmp(se->s[indice], c) == 0)
         return -1;
     shift_right(se->s, indice);
-    se->s[indice] = se->dcopy(c);
+    se->s[indice] = se->copy(c);
     return 0;
 }
 
 int set__remove(struct set *se, void* c)
 {
-    size_t indice = find(se->s, c, se->dcmp);
-    if (se->dcmp(se->s[indice], c) == 0)
+    size_t indice = find(se->s, c, se->cmp);
+    if (se->cmp(se->s[indice], c) == 0)
     {
-        se->dfree(se->s[indice]);
+        se->del(se->s[indice]);
         shift_left(se->s, indice+1);
         se->s[SET__SIZE-1] = SET__CANARY;
         return 0;

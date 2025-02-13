@@ -15,9 +15,9 @@
 
 struct set {
   void* s[SET__SIZE];
-  int (*dcmp)(const void*, const void*);
-  void * (*dcopy)(void const *);
-  void (*dfree)(void *);
+  int (*cmp)(const void*, const void*);
+  void * (*copy)(void const *);
+  void (*del)(void *);
 };
 
 #include "set.h"
