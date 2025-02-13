@@ -81,7 +81,7 @@ int set__add(struct set *se, void* c)
     if (se->size == 0)
     {
         se->s = malloc(sizeof(*c));
-        se->s[0] = c;
+        se->s[0] = se->dcopy(c);
         se->capacity = 1;
         se->size = 1;
         return 0;
