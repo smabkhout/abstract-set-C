@@ -103,7 +103,9 @@ int set__add(struct set *se, void *c)
 
 int set__remove(struct set *se, void *c)
 {
-    if (se->l->head->data == c)
+    if (set__is_empty(se))
+        return -1;
+    if (se->cmp(se->l->head->data, c))
     {
         struct lelement *removed = se->l->head;
         se->dfree(removed->data);
