@@ -112,6 +112,7 @@ int set__remove(struct set *se, void *c)
         struct lelement *removed = lnk__remove_head(se->l);
         se->dfree(removed->data);
         free(removed);
+        se->l->head = LLM_SENTINEL_PTR;
         return 0;
     }
     struct lelement *maillon = find(se->l, c, se->cmp);
