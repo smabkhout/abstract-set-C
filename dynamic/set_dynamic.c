@@ -84,7 +84,7 @@ int set__add(struct set *se, void* c)
 {
     if (se->size == 0)
     {
-        se->s = (void**)malloc(sizeof(*c));
+        se->s = (void**)malloc(sizeof(void*));
         se->s = se->copy(c);
         se->capacity = 1;
         se->size = 1;
@@ -96,7 +96,7 @@ int set__add(struct set *se, void* c)
     if (se->size >= se->capacity)
     {
         se->capacity *= 2;
-        se->s = (void**)realloc(se->s, se->capacity * sizeof(*c));
+        se->s = (void**)realloc(se->s, se->capacity * sizeof(void*));
     }
     shift_right(se->s, indice, se->size);
     se->s[indice] = se->copy(c);
@@ -126,7 +126,7 @@ int set__remove(struct set *se, void* c)
         if (se->size <= se->capacity / 2)
         {
             se->capacity = se->capacity / 2;
-            se->s = (void**)realloc(se->s, se->capacity * sizeof(*c));
+            se->s = (void**)realloc(se->s, se->capacity * sizeof(void*));
         }
         return 0;
     }
