@@ -70,15 +70,15 @@ int set__find(const struct set *se, void *c)
     if (set__is_empty(se))
         return 0;
     size_t i = find(se->s, se->size, c, se->cmp);
-    return ((i < se->size && se->cmp(se->s[i], c)) == 0);
+    return (i < se->size && se->cmp(se->s[i], c)== 0);
 }
 
 int set__add(struct set *se, void *c)
 {
     if (se->size == 0)
     {
-        se->s = (void **)malloc(sizeof(void *));
-        se->s = se->copy(c);
+        se->s = malloc(sizeof(void *));
+        se->s[0] = se->copy(c);
         se->capacity = 1;
         se->size = 1;
         return 0;
@@ -89,7 +89,7 @@ int set__add(struct set *se, void *c)
     if (se->size >= se->capacity)
     {
         se->capacity *= 2;
-        se->s = (void **)realloc(se->s, se->capacity * sizeof(void *));
+        se->s = realloc(se->s, se->capacity * sizeof(void *));
     }
     shift_right(se->s, indice, se->size);
     se->s[indice] = se->copy(c);
