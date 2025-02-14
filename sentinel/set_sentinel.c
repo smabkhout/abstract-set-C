@@ -78,6 +78,8 @@ int set__is_empty(const struct set* se)
 int set__find(const struct set *se, void* c)
 {
     size_t i = find(se->s, c, se->cmp);
+    if (se->s[i] == SET__BOUND)
+        return 0;
     return se->cmp(se->s[i], c) == 0;
 }
 
