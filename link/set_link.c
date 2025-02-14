@@ -56,6 +56,8 @@ int set__is_empty(const struct set *se)
 
 int set__find(const struct set *se, void *c)
 {
+    if (set__is_empty(se))
+        return 0;
     struct lelement *maillon = find(se->l, c, se->cmp);
     if (maillon)
         return se->cmp(maillon->next->data, c) == 0;
