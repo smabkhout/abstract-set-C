@@ -5,6 +5,11 @@
 
 void set__free(struct set* se)
 {
+    size_t i = 0;
+    while (se->s[i] != SET__BOUND)
+    {
+        se->del(se->s[i++]);
+    }
     free(se);
 }
 
