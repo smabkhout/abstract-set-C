@@ -6,7 +6,7 @@
 
 struct set;
 
-struct set* set__filter(const struct set* s, int (*filter)(void*));
+struct set* set__filter(struct set* s, int (*filter)(void*));
 
 // Return a struct set representing the empty set
 struct set* set__empty(int (*dcmp)(const void*, const void*),

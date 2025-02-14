@@ -149,3 +149,38 @@ void set__print(const struct set *se, void (*print)(void *))
         print(se->s[i]);
     }
 }
+
+void set__cursor_init(struct set* se)
+{
+    se->cursor = &se->s[0];
+}
+
+void set__cursor_next(struct set* se)
+{
+    ++se->cursor;
+}
+
+void* set__cursor_get(const struct set* se)
+{
+    return *se->cursor;
+}
+
+int set__cursor_valid(const struct set* se)
+{
+    size_t diff = se->cursor - &se->s[0];
+    return diff < se->size;
+}
+
+struct set* set__filter(struct set* s, int (*filter)(void*))
+{
+    struct set* filtered = set__empty(s->cmp, s->copy, s->del);
+    set__cursor_init(s);
+    while (set__cursor_valid(s))
+    {
+        void* c = set__cursor_get(s);
+        if (filter(c))
+            set__add(filtered, c);
+        set__cursor_next(s);
+    }
+    return filtered;
+}

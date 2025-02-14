@@ -49,19 +49,6 @@ void shift_left(void* s[], size_t begin)
     }
 }
 
-struct set* set__filter(const struct set* s, int (*filter)(void*))
-{
-    struct set* filtered = set__empty(s->cmp, s->copy, s->del);
-    size_t i = 0;
-    while (i<set__size(s))
-    {
-        if (filter(s->s[i]))
-            set__add(filtered, s->s[i]);
-        ++i;
-    }
-    return filtered;
-}
-
 struct set* set__empty(int (*cmp)(const void*, const void*),
                         void * (*copy)(void const *),
                         void (*del)(void *))
@@ -138,4 +125,38 @@ void set__print(const struct set * se, void (*print)(void *))
         print(se->s[i++]);
     }
     printf("}\n");
+}
+
+void set__cursor_init(struct set* se)
+{
+    se->cursor = &se->s[0];
+}
+
+void set__cursor_next(struct set* se)
+{
+    ++se->cursor;
+}
+
+void* set__cursor_get(const struct set* se)
+{
+    return *se->cursor;
+}
+
+int set__cursor_valid(const struct set* se)
+{
+    return *se->cursor != SET__BOUND;
+}
+
+struct set* set__filter(struct set* s, int (*filter)(void*))
+{
+    struct set* filtered = set__empty(s->cmp, s->copy, s->del);
+    set__cursor_init(s);
+    while (set__cursor_valid(s))
+    {
+        void* c = set__cursor_get(s);
+        if (filter(c))
+            set__add(filtered, c);
+        set__cursor_next(s);
+    }
+    return filtered;
 }

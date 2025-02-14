@@ -10,6 +10,7 @@ struct set {
   int (*cmp)(const void*, const void*);
   void * (*dcopy)(void const *);
   void (*dfree)(void *);
+  struct lelement* cursor;
 };
 
 // Returns NULL if l is empty, or if f is smaller than or equal to the first 
@@ -20,4 +21,11 @@ struct set {
 // pre-condition: l is sorted in increasing order
 struct lelement * find(struct link *l, void* f, int (*dcmp)(const void*, const void*));
 
+void set__cursor_init(struct set* se);
+
+void set__cursor_next(struct set* se);
+
+void* set__cursor_get(const struct set* se);
+
+int set__cursor_valid(const struct set* se);
 #endif /* __SET_LINK__ */

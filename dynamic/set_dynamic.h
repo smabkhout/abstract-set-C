@@ -11,6 +11,7 @@ struct set {
   int (*cmp)(const void*, const void*);
   void * (*copy)(void const *);
   void (*del)(void *);
+  void** cursor;
 };
 
 #include "set.h"
@@ -27,7 +28,12 @@ void shift_right(void* s[], size_t begin, size_t end);
 // assuming all indices are valid, s[end-1] is left unchanged
 void shift_left(void* s[], size_t begin, size_t end);
 
+void set__cursor_init(struct set* se);
 
+void set__cursor_next(struct set* se);
 
+void* set__cursor_get(const struct set* se);
+
+int set__cursor_valid(const struct set* se);
 
 #endif //__SET_DYNAMIC_H__

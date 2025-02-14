@@ -20,21 +20,6 @@ struct lelement *find(struct link *l, void *f, int (*cmp)(const void *, const vo
     return maillon;
 }
 
-struct set *set__filter(const struct set *s, int (*filter)(void *))
-{
-    struct set *filtered = set__empty(s->cmp, s->dcopy, s->dfree);
-    struct lelement *e = lnk__first(s->l);
-    struct lelement *maillon = NULL;
-    while (!llm__is_end_mark(e))
-    {
-        maillon = llm__next(e);
-        if (filter(e->data))
-            set__add(filtered, e->data);
-        e = maillon;
-    }
-    return filtered;
-}
-
 struct set *set__empty(int (*cmp)(const void *, const void *),
                        void *(*dcopy)(void const *),
                        void (*dfree)(void *))
@@ -153,4 +138,38 @@ void set__print(const struct set *se, void (*print)(void *))
     }
     if (!stop)
         printf("}\n");
+}
+
+void set__cursor_init(struct set* se)
+{
+    se->cursor = lnk__first(se->l);
+}
+
+void set__cursor_next(struct set* se)
+{
+    se->cursor = llm__next(se->cursor);
+}
+
+void* set__cursor_get(const struct set* se)
+{
+    return se->cursor->data;
+}
+
+int set__cursor_valid(const struct set* se)
+{
+    return !llm__is_end_mark(se->cursor);
+}
+
+struct set* set__filter(struct set* s, int (*filter)(void*))
+{
+    struct set* filtered = set__empty(s->cmp, s->dcopy, s->dfree);
+    set__cursor_init(s);
+    while (set__cursor_valid(s))
+    {
+        void* c = set__cursor_get(s);
+        if (filter(c))
+            set__add(filtered, c);
+        set__cursor_next(s);
+    }
+    return filtered;
 }

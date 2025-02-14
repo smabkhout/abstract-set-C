@@ -18,6 +18,7 @@ struct set {
   int (*cmp)(const void*, const void*);
   void * (*copy)(void const *);
   void (*del)(void *);
+  void** cursor;
 };
 
 #include "set.h"
@@ -34,5 +35,13 @@ void shift_right(void* s[], size_t begin);
 // moves all elements in s starting from position begin and up to
 // SET__BOUND included, one position to the left. 
 void shift_left(void* s[], size_t begin);
+
+void set__cursor_init(struct set* se);
+
+void set__cursor_next(struct set* se);
+
+void* set__cursor_get(const struct set* se);
+
+int set__cursor_valid(const struct set* se);
 
 #endif //__SET_SENTINEL_H__
