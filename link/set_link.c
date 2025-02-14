@@ -109,9 +109,8 @@ int set__remove(struct set *se, void *c)
         return -1;
     if (se->cmp(se->l->head->data, c))
     {
-        struct lelement *removed = se->l->head;
+        struct lelement *removed = lnk__remove_head(se->l);
         se->dfree(removed->data);
-        se->l->head = se->l->head->next;
         free(removed);
         return 0;
     }
