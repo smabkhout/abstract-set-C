@@ -132,6 +132,7 @@ void set__free(struct set *se)
     while (!llm__is_end_mark(e))
     {
         maillon = llm__next(e);
+        se->dfree(e->data);
         free(e);
         e = maillon;
     }
