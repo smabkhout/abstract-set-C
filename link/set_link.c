@@ -105,7 +105,7 @@ int set__remove(struct set *se, void *c)
 {
     if (set__is_empty(se))
         return -1;
-    if (se->cmp(se->l->head->data, c))
+    if (se->cmp(se->l->head->data, c) == 0)
     {
         struct lelement *removed = lnk__remove_head(se->l);
         se->dfree(removed->data);
