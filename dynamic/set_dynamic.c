@@ -4,12 +4,9 @@ size_t find(void* const s[], size_t size, void* c, int (*cmp)(const void*, const
 {
     size_t begin = 0;
     size_t end = size;
-    size_t middle = size/2;
-    while(begin<end && (middle != 0))
+    while(begin<end)
     {
-            /*
-        if (cmp(c, s[middle]) == 0)
-            return middle;*/
+        size_t middle = (begin + end)/2;
         if ((cmp(s[middle], c) >= 0))
         {
             end = middle;
@@ -18,9 +15,8 @@ size_t find(void* const s[], size_t size, void* c, int (*cmp)(const void*, const
         {
             begin = middle+1;
         }
-        middle = (begin + end)/2;
     }
-    return middle;
+    return end;
 }
 
 void shift_right(void* s[], size_t begin, size_t end)
