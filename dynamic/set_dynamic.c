@@ -75,6 +75,8 @@ int set__find(const struct set *se, void* c)
     size_t i = find(se->s, se->size, c, se->cmp);
     if (i == se->size)
         return 0;
+    if (i == 0)
+        return se->cmp(se->s, c) == 0;
     return se->cmp(se->s[i], c) == 0;
 }
 
