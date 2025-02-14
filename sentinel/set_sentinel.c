@@ -14,7 +14,7 @@ size_t find(void* const s[], void* c, int (*cmp)(const void*, const void*))
     int i = 0;
     while ((s[i] != SET__BOUND) && (cmp(s[i], c) <= 0))
     {
-        if (cmp(s[i], c))
+        if (cmp(s[i], c)>=0)
             return i;
         ++i;
     }
@@ -78,8 +78,6 @@ int set__is_empty(const struct set* se)
 int set__find(const struct set *se, void* c)
 {
     size_t i = find(se->s, c, se->cmp);
-    if (se->s[i] == SET__BOUND)
-        return 0;
     return se->cmp(se->s[i], c) == 0;
 }
 
