@@ -8,16 +8,16 @@ struct set {
   void** s;
   size_t capacity;
   size_t size;
-  int (*dcmp)(const void*, const void*);
-  void * (*dcopy)(void const *);
-  void (*dfree)(void *);
+  int (*cmp)(const void*, const void*);
+  void * (*copy)(void const *);
+  void (*del)(void *);
 };
 
 #include "set.h"
 
 // returns the first position p in s such that s[p]>=c
 // or size if no such p exists
-size_t find(void* const s[], size_t size, void* c, int (*dcmp)(const void*, const void*));
+size_t find(void* const s[], size_t size, void* c, int (*cmp)(const void*, const void*));
 
 // moves elements in s[begin..end[ to s[begin+1..end+1[
 // assuming all indices are valid, s[begin] is left unchanged
