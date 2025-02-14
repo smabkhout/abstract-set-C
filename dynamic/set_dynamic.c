@@ -89,14 +89,14 @@ int set__add(struct set *se, void* c)
         se->capacity = 1;
         se->size = 1;
         return 0;
-    }
+    } 
     size_t indice = find(se->s, se->size, c, se->cmp);
     if (indice < se->size)
     {
         if (indice == 0)
             if (se->cmp(se->s, c) == 0)
                 return -1;
-        if (se->cmp(se->s[indice], c) == 0)
+        else if (se->cmp(se->s[indice], c) == 0)
             return -1;
     }
     if (se->size >= se->capacity)
