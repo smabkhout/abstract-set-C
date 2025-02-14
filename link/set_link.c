@@ -85,7 +85,7 @@ int set__add(struct set *se, void *c)
     struct lelement *maillon = find(se->l, c, se->cmp);
     if (maillon == NULL)
     {
-        if (se->cmp(se->l->head->data, c) == 0)
+        if (!set__is_empty(se) && se->cmp(se->l->head->data, c) == 0)
             return -1;
         struct lelement *add = malloc(sizeof(struct lelement));
         add->data = se->dcopy(c);
