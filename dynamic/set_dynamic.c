@@ -16,7 +16,7 @@ size_t find(void *const s[], size_t size, void *c, int (*cmp)(const void *, cons
             end = middle;
         }
     }
-    return end;
+    return begin;
 }
 
 void shift_right(void *s[], size_t begin, size_t end)
@@ -116,7 +116,7 @@ int set__remove(struct set *se, void *c)
         se->capacity = 0;
         return 0;
     }
-    if (se->size <= se->capacity / 2)
+    if (se->size <= (se->capacity / 2))
     {
         se->capacity = se->capacity / 2;
         se->s = (void **)realloc(se->s, se->capacity * sizeof(void *));
