@@ -8,7 +8,8 @@ size_t find(void* const s[], size_t size, void* c, int (*cmp)(const void*, const
     while(begin<end)
     {
         void* d = s[middle];
-        if (cmp(c, d) == 0)
+        void* a = NULL;
+        if (cmp(a, d) == 0)
             return middle;
         if ((cmp(c, s[middle]) < 0))
         {
