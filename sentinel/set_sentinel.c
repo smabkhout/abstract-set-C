@@ -114,6 +114,8 @@ int set__add(struct set *se, void* c)
 int set__remove(struct set *se, void* c)
 {
     size_t indice = find(se->s, c, se->cmp);
+    if (se->s[indice] == SET__BOUND)
+        return -1;
     if (se->cmp(se->s[indice], c) == 0)
     {
         se->del(se->s[indice]);
