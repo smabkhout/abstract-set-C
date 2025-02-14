@@ -89,6 +89,8 @@ int set__add(struct set *se, void* c)
         se->size = 1;
         return 0;
     }
+    if (set__find(se, c))
+        return -1;
     size_t indice = find(se->s, se->size, c, se->cmp);
     if (indice < se->size)
     {
@@ -117,6 +119,8 @@ int set__add(struct set *se, void* c)
 int set__remove(struct set *se, void* c)
 {
     if (se->size == 0)
+        return -1;
+    if (!set__find(se, c))
         return -1;
     size_t indice = find(se->s, se->size, c, se->cmp);
     if (indice == se->size)
