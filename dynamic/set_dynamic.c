@@ -78,8 +78,9 @@ int set__find(const struct set *se, void* c)
 
 int set__add(struct set *se, void* c)
 {
-    if (se->s == NULL || se->size == 0)
+    if (se->size == 0)
     {
+        se->s = NULL;
         se->s = (void**)malloc(sizeof(*c));
         se->s[0] = se->copy(c);
         se->capacity = 1;
