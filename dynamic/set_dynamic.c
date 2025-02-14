@@ -29,9 +29,9 @@ void shift_right(void *s[], size_t begin, size_t end)
 
 void shift_left(void *s[], size_t begin, size_t end)
 {
-    for (size_t i = begin; i < end; ++i)
+    for (size_t i = begin; i < end; i++)
     {
-        s[i - 1] = s[i];
+        s[i] = s[i + 1];
     }
 }
 
@@ -84,9 +84,7 @@ int set__add(struct set *se, void *c)
         return 0;
     }
     size_t indice = find(se->s, se->size, c, se->cmp);
-    if (indice == se->size)
-        return -1;
-    if (se->cmp(se->s[indice], c) == 0)
+    if (indice < se->size && se->cmp(se->s[indice], c) == 0)
         return -1;
     if (se->size >= se->capacity)
     {
@@ -103,32 +101,27 @@ int set__remove(struct set *se, void *c)
 {
     if (se->size == 0)
         return -1;
-    if (!set__find(se, c))
-        return -1;
     size_t indice = find(se->s, se->size, c, se->cmp);
     if (indice == se->size)
         return -1;
-    if (se->cmp(se->s[indice], c) == 0)
+    if (se->cmp(se->s[indice], c) != 0)
+        return -1;
+    se->del(se->s[indice]);
+    shift_left(se->s, indice, se->size-1);
+    se->size -= 1;
+    if (se->size == 0)
     {
-        se->del(se->s[indice]);
-        shift_left(se->s, indice + 1, se->size);
-        se->size -= 1;
-        if (se->size == 0)
-        {
-            free(se->s);
-            se->s = NULL;
-            se->capacity = 0;
-            return 0;
-        }
-        if (se->size <= se->capacity / 2)
-        {
-            se->capacity = se->capacity / 2;
-            se->s = (void **)realloc(se->s, se->capacity * sizeof(void *));
-        }
+        free(se->s);
+        se->s = NULL;
+        se->capacity = 0;
         return 0;
     }
-    else
-        return -1;
+    if (se->size <= se->capacity / 2)
+    {
+        se->capacity = se->capacity / 2;
+        se->s = (void **)realloc(se->s, se->capacity * sizeof(void *));
+    }
+    return 0;
 }
 
 size_t set__size(const struct set *se)
