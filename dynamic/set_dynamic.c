@@ -67,6 +67,8 @@ int set__is_empty(const struct set *se)
 
 int set__find(const struct set *se, void* c)
 {
+    if (set__is_empty(se))
+        return 0;
     size_t i = find(se->s, se->size, c, se->cmp);
     if (i == se->size)
         return 0;
@@ -88,12 +90,8 @@ int set__add(struct set *se, void* c)
     size_t indice = find(se->s, se->size, c, se->cmp);
     if (indice == se->size)
         return -1;
-    if (indice == 0)
-        if (se->cmp(se->s, c) == 0)
-            return -1;
     if (se->cmp(se->s[indice], c) == 0)
-            return -1;
-
+        return -1;
     if (se->size >= se->capacity)
     {
         se->capacity *= 2;
