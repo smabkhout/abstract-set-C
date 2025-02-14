@@ -5,10 +5,8 @@ size_t find(void* const s[], size_t size, void* c, int (*cmp)(const void*, const
     size_t begin = 0;
     size_t end = size;
     size_t middle = size/2;
-    while(begin<end)
+    while(begin<end && (middle != 0))
     {
-        if (middle == 0)
-            return 0;
             /*
         if (cmp(c, s[middle]) == 0)
             return middle;*/
