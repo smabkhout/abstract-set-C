@@ -142,6 +142,10 @@ void set__free(struct set *se)
 {
     if (se->size != 0)
     {
+        for (int i = 0; i<se->size; ++i)
+        {
+            se->del(se->s[i]);
+        }
         free(se->s);
         se->s = NULL;
     }
