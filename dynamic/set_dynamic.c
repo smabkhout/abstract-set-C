@@ -9,9 +9,10 @@ size_t find(void* const s[], size_t size, void* c, int (*cmp)(const void*, const
     {
         if (middle == 0)
             return 0;
+            /*
         if (cmp(c, s[middle]) == 0)
-            return middle;
-        if ((cmp(c, s[middle]) < 0))
+            return middle;*/
+        if ((cmp(c, s[middle]) <= 0))
         {
             end = middle;
         }
